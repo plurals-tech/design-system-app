@@ -3,760 +3,697 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLURALS App — Design System</title>
+<title>CHERRY FEED — Design System v4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,700;0,800;0,900;1,700&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* ── Backgrounds (same base as Plurals Tech) ── */
   --bg:      #06060f;
   --bg2:     #09091a;
-  --surface: #0f0f20;
-  --panel:   #131328;
-  --raised:  #1a1a35;
-  --b1: rgba(255,255,255,.06);
-  --b2: rgba(255,255,255,.11);
-  --b3: rgba(255,255,255,.20);
+  --surface: #0f0f1a;
+  --panel:   #13101c;
+  --raised:  #1c1528;
+
+  /* ── Borders ── */
+  --b1: rgba(255,255,255,.05);
+  --b2: rgba(255,255,255,.10);
+  --b3: rgba(255,255,255,.18);
+
+  /* ── Text ── */
   --white: #ffffff;
-  --off:   #e4e4f0;
-  --mid:   #9898b8;
-  --dim:   #55556a;
-  --violet:  #6b5eff;
-  --violet2: #8b7fff;
-  --vdim:    rgba(107,94,255,.12);
-  --gold:    #f0a30a;
-  --gold-dk: #c47d00;
-  --gold2:   #ffc72c;
-  --gdim:    rgba(240,163,10,.14);
-  --gglo:    rgba(240,163,10,.28);
-  --green:   #00c853;
-  --green2:  #00e676;
-  --grdim:   rgba(0,200,83,.14);
-  --grglo:   rgba(0,200,83,.28);
-  --like:    #ff3c64;
-  --fd: 'Unbounded', sans-serif;
+  --off:   #ede8f0;
+  --mid:   #9a8fa8;
+  --dim:   #554d60;
+
+  /* ── Brand: Cherry Red ── */
+  --cherry:     #c0132b;
+  --cherry2:    #e8173a;
+  --cherry3:    #ff3f5c;
+  --cherry-dim: rgba(192,19,43,.14);
+  --cherry-glo: rgba(232,23,58,.24);
+
+  /* ── Conversion: Green (Real Money only) ── */
+  --green:      #00d166;
+  --green2:     #00f076;
+  --green-dim:  rgba(0,209,102,.13);
+  --green-glo:  rgba(0,240,118,.24);
+
+  /* ── Reward: Gold (balance, cherries, rewards) ── */
+  --gold:       #f0a30a;
+  --gold2:      #ffc72c;
+  --gold-dim:   rgba(240,163,10,.14);
+  --gold-glo:   rgba(240,163,10,.26);
+
+  /* ── Alert: Yellow (18+ only, same hue as gold but semantic) ── */
+  --alert:      #f0a30a;
+  --alert-dim:  rgba(240,163,10,.12);
+
+  /* ── Fonts ── */
+  --fd: 'Nunito', sans-serif;
   --fb: 'Instrument Sans', sans-serif;
   --fm: 'DM Mono', monospace;
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--off);font-family:var(--fb);font-size:14px;line-height:1.6;overflow-x:hidden}
 
-.nav{position:sticky;top:0;z-index:100;background:rgba(6,6,15,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--b2);display:flex;align-items:center;padding:0 20px;overflow-x:auto;scrollbar-width:none;gap:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--off);font-family:var(--fb);font-size:13px;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(6,6,15,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--b2);display:flex;align-items:center;padding:0 20px;overflow-x:auto;scrollbar-width:none;gap:0}
 .nav::-webkit-scrollbar{display:none}
 .nav-logo{display:flex;align-items:center;gap:8px;padding:12px 16px 12px 0;border-right:1px solid var(--b2);margin-right:8px;flex-shrink:0}
-.nav-name{font-family:var(--fd);font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--white)}
-.nav-tag{font-size:9px;padding:2px 6px;border-radius:4px;background:var(--gdim);color:var(--gold);border:1px solid rgba(240,163,10,.22)}
-.tab{background:none;border:none;cursor:pointer;font-family:var(--fb);font-size:12px;font-weight:500;color:var(--dim);padding:14px 14px;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
+.logo-wordmark{font-family:var(--fd);font-size:12px;font-weight:800;color:var(--white);letter-spacing:-.01em;line-height:1}
+.logo-sub{font-family:var(--fb);font-size:11px;font-style:italic;color:var(--cherry3);margin-left:2px;font-weight:400}
+.nav-tag{font-size:9px;padding:2px 7px;border-radius:4px;background:var(--cherry-dim);color:var(--cherry3);border:1px solid rgba(192,19,43,.25)}
+.tab{background:none;border:none;cursor:pointer;font-family:var(--fb);font-size:11px;font-weight:600;color:var(--dim);padding:14px 13px;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s;letter-spacing:.02em}
 .tab:hover{color:var(--mid)}
-.tab.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tab.on{color:var(--cherry3);border-bottom-color:var(--cherry)}
 
-.sec{display:none;padding:32px 20px 60px;max-width:880px;margin:0 auto}
+/* SECTIONS */
+.sec{display:none;padding:32px 20px 80px;max-width:860px;margin:0 auto}
 .sec.on{display:block}
-.eyebrow{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:5px}
-.eyebrow::before{content:'';width:16px;height:1px;background:var(--gold)}
-.h1{font-family:var(--fd);font-size:22px;font-weight:800;color:var(--white);letter-spacing:-.03em;margin-bottom:6px}
-.desc{font-size:13px;color:var(--mid);line-height:1.65;margin-bottom:28px;max-width:520px}
-.rl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--b2)}
-.card{background:var(--panel);border:1px solid var(--b2);border-radius:14px;padding:18px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
-.divider{border:none;border-top:1px solid var(--b1);margin:28px 0}
-.row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--b1)}
-.row:last-child{border-bottom:none}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--raised);border:1px solid var(--b3);color:var(--off);padding:7px 14px;border-radius:8px;font-size:11px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:999}
-.toast.on{opacity:1}
+.eyebrow{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cherry);display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.eyebrow::before{content:'';width:14px;height:1px;background:var(--cherry)}
+.h1{font-family:var(--fd);font-size:21px;font-weight:800;color:var(--white);letter-spacing:-.01em;margin-bottom:6px}
+.desc{font-size:12px;color:var(--mid);line-height:1.65;margin-bottom:28px;max-width:540px}
+.rl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:28px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--b1)}
+
+.card{background:var(--panel);border:1px solid var(--b2);border-radius:14px;padding:18px;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
 
 /* SWATCHES */
-.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:20px}
-.sw{border-radius:10px;overflow:hidden;border:1px solid var(--b2);cursor:pointer;transition:transform .15s}
-.sw:hover{transform:translateY(-2px)}
-.sw-color{height:44px}
-.sw-info{padding:6px 8px;background:var(--panel)}
-.sw-name{font-size:10px;font-weight:500;color:var(--off);margin-bottom:1px}
-.sw-hex{font-family:var(--fm);font-size:9px;color:var(--dim)}
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--b2)}
+.sw-color{height:48px}
+.sw-info{padding:7px 9px;background:var(--panel)}
+.sw-name{font-size:10px;font-weight:700;color:var(--off)}
+.sw-hex{font-family:var(--fm);font-size:9px;color:var(--dim);margin-top:1px}
+.sw-role{font-size:9px;color:var(--mid);margin-top:2px}
 
-/* LOGO */
-.logo-stage{border-radius:14px;padding:32px 24px;display:flex;align-items:center;justify-content:center;min-height:110px;cursor:pointer;border:1px solid var(--b2);transition:border-color .2s}
-.logo-stage:hover{border-color:var(--b3)}
-.logo-wm{display:flex;align-items:center;gap:10px}
-.logo-name{font-family:var(--fd);font-weight:800;letter-spacing:-.02em;color:var(--white);line-height:1}
+/* TYPE rows */
+.tr{background:var(--panel);border:1px solid var(--b2);border-radius:10px;padding:14px 16px;margin-bottom:8px}
+.tm{font-size:9px;color:var(--dim);font-family:var(--fm);margin-top:5px}
 
-/* ICON */
-.icon-row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end}
-.icon-item{display:flex;flex-direction:column;align-items:center;gap:6px}
-.icon-label{font-size:9px;color:var(--dim);text-align:center}
+/* ── BUTTONS — Instrument Sans 700 для читабельності ── */
 
-/* TYPE */
-.tr{background:var(--panel);border:1px solid var(--b2);border-radius:10px;padding:14px 16px;margin-bottom:7px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.tm{font-size:9px;color:var(--dim);white-space:nowrap;flex-shrink:0;font-family:var(--fm)}
+/* Cherry SVG icon (inline, масштабується) */
+.cherry-svg{flex-shrink:0;display:inline-block}
 
-/* BUTTONS */
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-
-/* Play Demo — Gold outline pill */
-.btn-demo{display:inline-flex;align-items:center;gap:8px;font-family:var(--fd);font-size:13px;font-weight:700;letter-spacing:.01em;padding:11px 20px 11px 11px;border-radius:999px;cursor:pointer;background:var(--gdim);color:var(--gold);border:1.5px solid rgba(240,163,10,.45);box-shadow:0 0 16px rgba(240,163,10,.16);transition:all .2s;white-space:nowrap}
-.btn-demo:hover{background:rgba(240,163,10,.26);border-color:rgba(240,163,10,.7);transform:translateY(-1px);box-shadow:0 0 28px var(--gglo)}
+/* Cherry Demo pill — solid */
+.btn-demo{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--fb);font-size:14px;font-weight:700;
+  padding:14px 26px;border-radius:999px;cursor:pointer;border:none;
+  background:var(--cherry);color:var(--white);
+  transition:all .2s;white-space:nowrap
+}
+.btn-demo:hover{background:var(--cherry2);transform:translateY(-1px)}
 .btn-demo:active{transform:scale(.97)}
 
-/* Play Real — Green outline pill */
-.btn-real{display:inline-flex;align-items:center;gap:8px;font-family:var(--fd);font-size:13px;font-weight:700;letter-spacing:.01em;padding:11px 20px 11px 11px;border-radius:999px;cursor:pointer;background:var(--grdim);color:var(--green2);border:1.5px solid rgba(0,200,83,.45);box-shadow:0 0 16px rgba(0,200,83,.14);transition:all .2s;white-space:nowrap}
-.btn-real:hover{background:rgba(0,200,83,.26);border-color:rgba(0,200,83,.7);transform:translateY(-1px);box-shadow:0 0 28px var(--grglo)}
+/* Cherry Demo outline variant */
+.btn-demo-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--fb);font-size:14px;font-weight:700;
+  padding:13px 26px;border-radius:999px;cursor:pointer;
+  background:var(--cherry-dim);color:var(--cherry3);
+  border:1.5px solid rgba(192,19,43,.45);
+  transition:all .2s;white-space:nowrap
+}
+.btn-demo-outline:hover{background:rgba(192,19,43,.22);transform:translateY(-1px)}
+.btn-demo-outline:active{transform:scale(.97)}
+
+/* Green Real Money pill */
+.btn-real{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--fb);font-size:14px;font-weight:700;
+  padding:14px 26px;border-radius:999px;cursor:pointer;border:none;
+  background:var(--green);color:#021a0b;
+  transition:all .2s;white-space:nowrap
+}
+.btn-real:hover{background:var(--green2);transform:translateY(-1px)}
 .btn-real:active{transform:scale(.97)}
 
-/* Sizes */
-.btn-sm{padding:7px 14px 7px 9px!important;font-size:10px!important}
-.btn-lg{padding:14px 26px 14px 14px!important;font-size:15px!important}
+/* Green outline variant */
+.btn-real-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--fb);font-size:14px;font-weight:700;
+  padding:13px 26px;border-radius:999px;cursor:pointer;
+  background:var(--green-dim);color:var(--green2);
+  border:1.5px solid rgba(0,209,102,.40);
+  transition:all .2s;white-space:nowrap
+}
+.btn-real-outline:hover{background:rgba(0,209,102,.20);transform:translateY(-1px)}
+.btn-real-outline:active{transform:scale(.97)}
 
-/* PHONE — CherryFeed-based structure */
-.phone-wrap{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
-.phone{width:260px;height:540px;background:#0A0A0D;border-radius:36px;border:2px solid #2a2b38;position:relative;overflow:hidden;flex-shrink:0;box-shadow:0 28px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03)}
-.phone-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:72px;height:11px;background:rgba(0,0,0,.4);border-radius:999px;z-index:20}
+/* Ghost */
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--fb);font-size:13px;font-weight:600;
+  padding:12px 24px;border-radius:999px;cursor:pointer;
+  background:transparent;color:var(--mid);
+  border:1px solid var(--b2);
+  transition:all .2s;white-space:nowrap
+}
+.btn-ghost:hover{border-color:var(--b3);color:var(--off)}
+.btn-ghost:active{transform:scale(.97)}
 
-/* Game background */
-.feed-bg{position:absolute;inset:0;background:linear-gradient(160deg,#3d1a00 0%,#1e0a3c 45%,#0a1a10 100%);z-index:0}
-.feed-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;opacity:.6}
-.feed-art-inner{width:190px;height:190px;border-radius:50%;border:1.5px solid rgba(255,100,30,.2);display:flex;align-items:center;justify-content:center;font-size:76px;line-height:1}
+/* Icon-only circle btn */
+.btn-icon{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);border:1px solid var(--b2);
+  cursor:pointer;font-size:18px;transition:all .2s;flex-shrink:0
+}
+.btn-icon:hover{background:rgba(255,255,255,.13);transform:scale(1.08)}
 
-/* TOPBAR — no wordmark on feed, just gradient */
-.feed-topbar{position:absolute;top:0;left:0;right:0;height:60px;z-index:10;background:linear-gradient(to bottom,rgba(0,0,0,.45) 0%,transparent 100%);pointer-events:none}
+/* Alert badge */
+.badge-alert{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--alert-dim);border:1px solid rgba(240,163,10,.28);
+  border-radius:5px;padding:3px 9px;
+  font-family:var(--fb);font-size:10px;font-weight:700;color:var(--alert)
+}
 
-/* Live badge */
-.feed-live{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:5px;background:rgba(0,200,83,.14);border:1px solid rgba(0,200,83,.3);border-radius:99px;padding:3px 9px 3px 6px;font-size:9px;font-weight:600;color:var(--green2);z-index:10}
-.feed-live-dot{width:5px;height:5px;border-radius:50%;background:var(--green2);animation:pulse 1.5s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+/* Gold balance pill */
+.cherry-bal{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,0,0,.5);border:1px solid rgba(240,163,10,.28);
+  border-radius:999px;padding:5px 12px 5px 5px;backdrop-filter:blur(8px)
+}
+.cherry-bal-n{font-family:var(--fd);font-weight:700;font-size:12px;color:var(--white);letter-spacing:-.01em}
 
-/* Provider badge */
-.feed-provider-badge{position:absolute;top:38px;right:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:3px 8px;font-family:'Instrument Sans',sans-serif;font-size:8px;font-weight:600;color:rgba(228,228,240,.7);letter-spacing:.06em;z-index:10}
+/* Wordmark display — feed як superscript вгорі справа */
+.wm-display{display:inline-flex;align-items:flex-start;gap:0;line-height:1}
+.wm-cherry{font-family:var(--fd);font-weight:900;letter-spacing:-.01em;color:var(--white);line-height:1}
+.wm-feed{font-family:var(--fb);font-style:italic;font-weight:600;color:var(--cherry3);margin-left:3px;position:relative;top:-0.15em;line-height:1}
 
-/* Right actions — bare SVG TikTok style, CherryFeed structure */
-.feed-actions{position:absolute;right:14px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:20px;z-index:10}
-.act-btn{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
-.act-btn svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));transition:transform .15s}
-.act-btn:hover svg{transform:scale(1.12)}
-.act-label{font-size:10px;color:rgba(228,228,240,.8);font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.8);font-family:'Instrument Sans',sans-serif}
-.act-label.real{color:#00e676;font-weight:600}
-.act-count{font-size:10px;font-weight:600;color:rgba(228,228,240,.9);text-shadow:0 1px 3px rgba(0,0,0,.8)}
-.prov-icon{width:36px;height:36px;border-radius:10px;background:rgba(107,94,255,.12);border:1.5px solid rgba(107,94,255,.3);display:flex;align-items:center;justify-content:center}
+/* Feed card mock */
+.feed-card{background:var(--surface);border:1px solid var(--b2);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.feed-card-art{display:flex;align-items:center;justify-content:center;font-size:56px;height:160px;position:relative}
+.feed-card-art::before{content:'';position:absolute;inset:0;background:linear-gradient(155deg,#1a0a2e 0%,#0e1640 45%,#071a10 100%)}
+.feed-card-art span{position:relative;z-index:1}
+.feed-gradient{position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to top,rgba(6,6,15,.98) 0%,transparent 100%)}
+.feed-info{position:relative;padding:12px}
+.feed-title{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--white);margin-bottom:3px}
+.feed-meta{font-size:10px;color:var(--mid);margin-bottom:10px}
 
-/* Bottom info */
-.feed-bottom-info{position:absolute;bottom:80px;left:14px;right:60px;padding:32px 0 10px;z-index:10;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 100%)}
-.feed-title{font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;color:#ffffff;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.7);margin-bottom:4px;letter-spacing:-.02em}
-.feed-desc{font-size:11px;color:rgba(228,228,240,.6);font-weight:400;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.8);overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+/* Tab bar */
+.tabbar{background:rgba(6,6,15,.96);border-top:1px solid var(--b2);display:flex;align-items:center;padding:8px 0 4px}
+.tbar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tbar-dots{display:flex;gap:3px}
+.tbar-dot{width:5px;height:5px;border-radius:50%;background:var(--cherry)}
+.tbar-label{font-family:var(--fb);font-size:10px;font-weight:600;color:var(--cherry)}
+.tbar-icon{font-size:18px;opacity:.5}
+.tbar-label-off{font-family:var(--fb);font-size:10px;color:var(--dim)}
 
-/* NAVBAR — CherryFeed structure */
-.feed-navbar{position:absolute;bottom:0;left:0;right:0;height:72px;background:#0A0A0D;border-top:1.5px solid rgba(240,163,10,.12);display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:20;gap:8px}
-.nav-tab{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:44px}
-.nav-tab-label{font-size:10px;font-weight:500;color:rgba(152,152,184,.7);font-family:'Instrument Sans',sans-serif}
-.nav-tab-label.active{color:var(--gold)}
+/* Popup */
+.popup{background:var(--panel);border-radius:20px;padding:22px;text-align:center;border:1px solid var(--b2)}
 
-/* Play Demo — filled gold pill (CTA) · STATE 1: feed / demo mode */
-.play-demo-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;background:var(--gold)!important;border:none!important;border-radius:999px!important;padding:11px 20px!important;cursor:pointer;transition:all .2s;font-family:'Unbounded',sans-serif!important;font-weight:700!important;font-size:11px!important;color:#000!important;letter-spacing:.01em;-webkit-appearance:none;appearance:none;flex:1;box-shadow:0 0 20px rgba(240,163,10,.35)!important;white-space:nowrap}
-.play-demo-btn:hover{background:var(--gold2)!important;transform:translateY(-1px);box-shadow:0 0 32px rgba(240,163,10,.5)!important}
-.play-demo-btn:active{transform:scale(.97)}
+/* Row layout */
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--b1)}
+.row:last-child{border-bottom:none}
 
-/* Play Real — filled green pill (CTA) · STATE 2: real money mode */
-.play-real-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;background:var(--green)!important;border:none!important;border-radius:999px!important;padding:11px 20px!important;cursor:pointer;transition:all .2s;font-family:'Unbounded',sans-serif!important;font-weight:700!important;font-size:11px!important;color:#000!important;letter-spacing:.01em;-webkit-appearance:none;appearance:none;flex:1;box-shadow:0 0 20px rgba(0,200,83,.35)!important;white-space:nowrap}
-.play-real-btn:hover{background:var(--green2)!important;transform:translateY(-1px);box-shadow:0 0 32px rgba(0,200,83,.5)!important}
-.play-real-btn:active{transform:scale(.97)}
+/* i18n table */
+.i18n-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--b1);align-items:center}
+.i18n-row:last-child{border-bottom:none}
+.i18n-en{font-size:12px;color:var(--off);font-weight:600}
+.i18n-ua{font-size:12px;color:var(--mid)}
 
-/* Dots */
-.feed-dots{display:flex;gap:4px;justify-content:center;margin-top:8px}
-.feed-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.2)}
-.feed-dot.on{background:var(--gold);width:16px;border-radius:2px}
-
-/* ICONS */
-.icon-showcase{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
-.ic-item{display:flex;flex-direction:column;align-items:center;gap:8px}
-.ic-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);transition:all .2s;cursor:pointer}
-.ic-circle:hover{transform:scale(1.1)}
-.ic-label{font-size:9px;color:var(--dim)}
-.ic-count{font-size:10px;font-weight:600;color:var(--off)}
-.ic-liked{background:rgba(255,60,100,.12)!important;border-color:rgba(255,60,100,.32)!important}
-
-/* SPACING */
-.sp-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.sp-bar{background:var(--gold);border-radius:2px;height:8px}
-
-/* DO/DONT */
-.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.do-box{background:rgba(0,200,83,.05);border:1px solid rgba(0,200,83,.18);border-radius:12px;padding:14px}
-.dont-box{background:rgba(255,68,68,.05);border:1px solid rgba(255,68,68,.18);border-radius:12px;padding:14px}
-.do-label{font-size:10px;font-weight:700;color:#00e676;margin-bottom:8px}
-.dont-label{font-size:10px;font-weight:700;color:#ff4444;margin-bottom:8px}
-.rule{font-size:11px;color:var(--mid);line-height:1.5;padding:4px 0;border-bottom:1px solid var(--b1)}
-.rule:last-child{border-bottom:none}
+/* Toast */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--cherry);color:#fff;padding:7px 16px;border-radius:8px;font-size:12px;font-weight:700;font-family:var(--fb);z-index:999;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
 </style>
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-logo">
-    <svg width="20" height="20" viewBox="0 0 34 34" fill="none">
-      <circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.3" fill="none"/>
-      <circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.3" fill="none"/>
-      <circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.3" fill="none"/>
-    </svg>
-    <span class="nav-name">PLURALS</span>
-    <span class="nav-tag">app · B2C</span>
+    <span class="logo-wordmark">CHERRY<span class="logo-sub">feed</span></span>
+    <span class="nav-tag">DS v4</span>
   </div>
   <button class="tab on" onclick="show('logo',this)">Logo</button>
   <button class="tab" onclick="show('colors',this)">Colors</button>
+  <button class="tab" onclick="show('light',this)">Light Mode</button>
   <button class="tab" onclick="show('type',this)">Typography</button>
-  <button class="tab" onclick="show('feed',this)">Feed UI</button>
   <button class="tab" onclick="show('buttons',this)">Buttons</button>
-  <button class="tab" onclick="show('icons',this)">Icons</button>
-  <button class="tab" onclick="show('spacing',this)">Spacing</button>
+  <button class="tab" onclick="show('components',this)">Components</button>
+  <button class="tab" onclick="show('i18n',this)">EN / UA</button>
+  <button class="tab" onclick="show('light',this)">Light Mode</button>
   <button class="tab" onclick="show('rules',this)">Rules</button>
 </nav>
+
+<div id="toast-el" class="toast"></div>
 
 <!-- ═══ LOGO ═══ -->
 <div class="sec on" id="tab-logo">
   <div class="eyebrow">Logo System</div>
-  <div class="h1">PLURALS</div>
-  <p class="desc">Той самий символ rings що й у PLURALS TECH — але Gold. Wordmark завжди білий. Gold rings = app identity. Натисни логотип щоб скопіювати назву.</p>
+  <div class="h1">CHERRY feed</div>
+  <p class="desc">CHERRY великими Nunito 900. "feed" — Instrument Sans italic збоку. Логотип Plurals Tech (кільця) не використовується в Cherry Feed — це окремий продукт.</p>
 
-  <div class="rl">Основний варіант — темний фон (Telegram Mini App)</div>
-  <div class="g2" style="margin-bottom:12px">
-    <div>
-      <div class="logo-stage" style="background:var(--bg)" onclick="toast('PLURALS')">
-        <div class="logo-wm">
-          <svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="9.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="11.5" cy="22" r="9.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="22.5" cy="22" r="9.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/></svg>
-          <div class="logo-name" style="font-size:22px">PLURALS</div>
-        </div>
+  <div class="rl">Wordmark — основний варіант</div>
+  <div class="card" style="display:flex;flex-direction:column;gap:20px">
+    <div style="background:#06060f;padding:32px;border-radius:10px;display:flex;align-items:center;justify-content:center">
+      <div class="wm-display">
+        <span class="wm-cherry" style="font-size:32px">CHERRY</span>
+        <span class="wm-feed" style="font-size:16px">feed</span>
       </div>
-      <div style="font-size:10px;color:var(--dim);margin-top:6px;text-align:center">Gold rings · dark bg · основний</div>
     </div>
-    <div>
-      <div class="logo-stage" style="background:var(--surface)" onclick="toast('PLURALS')">
-        <div class="logo-wm">
-          <svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="9.5" stroke="white" stroke-width="1.4" fill="none"/><circle cx="11.5" cy="22" r="9.5" stroke="white" stroke-width="1.4" fill="none"/><circle cx="22.5" cy="22" r="9.5" stroke="white" stroke-width="1.4" fill="none"/></svg>
-          <div class="logo-name" style="font-size:22px">PLURALS</div>
-        </div>
+    <div style="background:#1c1528;padding:24px;border-radius:10px;display:flex;align-items:center;justify-content:center">
+      <div class="wm-display">
+        <span class="wm-cherry" style="font-size:24px">CHERRY</span>
+        <span class="wm-feed" style="font-size:12px">feed</span>
       </div>
-      <div style="font-size:10px;color:var(--dim);margin-top:6px;text-align:center">White rings · dark surface · альтернатива</div>
     </div>
   </div>
 
-  <div class="rl">Світлий фон (маркетинг, App Store скріни)</div>
-  <div class="g2" style="margin-bottom:12px">
-    <div>
-      <div class="logo-stage" style="background:#f4f4f8;border-color:#ddd" onclick="toast('PLURALS')">
-        <div class="logo-wm">
-          <svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="9.5" stroke="#c47d00" stroke-width="1.4" fill="none"/><circle cx="11.5" cy="22" r="9.5" stroke="#c47d00" stroke-width="1.4" fill="none"/><circle cx="22.5" cy="22" r="9.5" stroke="#c47d00" stroke-width="1.4" fill="none"/></svg>
-          <div class="logo-name" style="font-size:22px;color:#06060f">PLURALS</div>
-        </div>
-      </div>
-      <div style="font-size:10px;color:var(--dim);margin-top:6px;text-align:center">Darker gold #c47d00 · light bg</div>
+  <div class="rl">Розміри wordmark</div>
+  <div class="card">
+    <div class="row">
+      <div class="wm-display"><span class="wm-cherry" style="font-size:28px">CHERRY</span><span class="wm-feed" style="font-size:14px">feed</span></div>
+      <span style="font-family:var(--fm);font-size:9px;color:var(--dim);margin-left:auto">28px / 14px · Splash, Hero</span>
     </div>
-    <div>
-      <div class="logo-stage" style="background:#ffffff;border-color:#e0e0e0" onclick="toast('PLURALS')">
-        <div class="logo-wm">
-          <svg width="36" height="36" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="9.5" stroke="#06060f" stroke-width="1.4" fill="none"/><circle cx="11.5" cy="22" r="9.5" stroke="#06060f" stroke-width="1.4" fill="none"/><circle cx="22.5" cy="22" r="9.5" stroke="#06060f" stroke-width="1.4" fill="none"/></svg>
-          <div class="logo-name" style="font-size:22px;color:#06060f">PLURALS</div>
-        </div>
-      </div>
-      <div style="font-size:10px;color:var(--dim);margin-top:6px;text-align:center">Black rings · white bg · друк</div>
+    <div class="row">
+      <div class="wm-display"><span class="wm-cherry" style="font-size:20px">CHERRY</span><span class="wm-feed" style="font-size:10px">feed</span></div>
+      <span style="font-family:var(--fm);font-size:9px;color:var(--dim);margin-left:auto">20px / 10px · Header</span>
+    </div>
+    <div class="row">
+      <div class="wm-display"><span class="wm-cherry" style="font-size:14px">CHERRY</span><span class="wm-feed" style="font-size:8px">feed</span></div>
+      <span style="font-family:var(--fm);font-size:9px;color:var(--dim);margin-left:auto">14px / 8px · Nav, small</span>
     </div>
   </div>
 
-  <div class="rl">App Icons</div>
-  <div class="icon-row">
-    <div class="icon-item">
-      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" style="border-radius:22px"><rect width="80" height="80" fill="#06060f"/><circle cx="40" cy="30" r="14" stroke="#f0a30a" stroke-width="1.6" fill="none"/><circle cx="33" cy="44" r="14" stroke="#f0a30a" stroke-width="1.6" fill="none"/><circle cx="47" cy="44" r="14" stroke="#f0a30a" stroke-width="1.6" fill="none"/></svg>
-      <div class="icon-label">80 · iOS/Android</div>
-    </div>
-    <div class="icon-item">
-      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="border-radius:14px"><rect width="56" height="56" fill="#06060f"/><circle cx="28" cy="21" r="10" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="22" cy="31" r="10" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="34" cy="31" r="10" stroke="#f0a30a" stroke-width="1.4" fill="none"/></svg>
-      <div class="icon-label">56 · Telegram Mini App</div>
-    </div>
-    <div class="icon-item">
-      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style="border-radius:10px"><rect width="40" height="40" fill="#06060f"/><circle cx="20" cy="15" r="7.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="15" cy="23" r="7.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="25" cy="23" r="7.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/></svg>
-      <div class="icon-label">40 · Push / Favicon</div>
-    </div>
-    <div class="icon-item">
-      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="border-radius:14px;border:1px solid #e0e0e8"><rect width="56" height="56" fill="#ffffff"/><circle cx="28" cy="21" r="10" stroke="#c47d00" stroke-width="1.4" fill="none"/><circle cx="22" cy="31" r="10" stroke="#c47d00" stroke-width="1.4" fill="none"/><circle cx="34" cy="31" r="10" stroke="#c47d00" stroke-width="1.4" fill="none"/></svg>
-      <div class="icon-label">56 · White bg (App Store)</div>
-    </div>
-  </div>
-
-  <div style="background:rgba(240,163,10,.06);border:1px solid rgba(240,163,10,.18);border-radius:10px;padding:12px 14px;margin-top:20px">
-    <div style="font-size:10px;font-weight:600;color:var(--gold);margin-bottom:6px">Важливо: Gold на білому фоні</div>
-    <div style="font-size:12px;color:var(--mid);line-height:1.6">Gold <span style="font-family:var(--fm);color:var(--off)">#f0a30a</span> на білому фоні — занадто слабкий контраст. Завжди використовуй darker gold <span style="font-family:var(--fm);color:var(--off)">#c47d00</span> або чорні rings на світлому фоні.</div>
+  <div class="rl">Заборонено</div>
+  <div class="card">
+    <div class="row"><span style="font-size:11px;color:#ff4444">✗</span><span style="font-size:11px;color:var(--mid)">Не міняти кейс — завжди ALL CAPS для CHERRY</span></div>
+    <div class="row"><span style="font-size:11px;color:#ff4444">✗</span><span style="font-size:11px;color:var(--mid)">Не ставити "feed" прямим шрифтом — тільки italic</span></div>
+    <div class="row"><span style="font-size:11px;color:#ff4444">✗</span><span style="font-size:11px;color:var(--mid)">Не використовувати violet / кільця Plurals Tech</span></div>
+    <div class="row"><span style="font-size:11px;color:#ff4444">✗</span><span style="font-size:11px;color:var(--mid)">Не міняти колір "feed" — завжди cherry3 (#ff3f5c)</span></div>
   </div>
 </div>
 
 <!-- ═══ COLORS ═══ -->
 <div class="sec" id="tab-colors">
   <div class="eyebrow">Color System</div>
-  <div class="h1">Палітра</div>
-  <p class="desc">Два акценти: Gold (Play Demo CTA) і Green (Play Real CTA). Violet — тільки для brand UI елементів. Натисни swatch щоб скопіювати hex.</p>
+  <div class="h1">Cherry Feed Palette</div>
+  <p class="desc">Той самий темний базис що Plurals Tech. Три функціональних акценти: Cherry (бренд/демо), Green (реальні гроші), Gold (нагороди/баланс). Жовтий = Alert — тільки 18+ badge.</p>
 
-  <div class="rl">Backgrounds (спільні з PLURALS TECH)</div>
-  <div class="sw-grid">
-    <div class="sw" onclick="copyHex('#06060f')"><div class="sw-color" style="background:#06060f"></div><div class="sw-info"><div class="sw-name">BG Base</div><div class="sw-hex">#06060f</div></div></div>
-    <div class="sw" onclick="copyHex('#09091a')"><div class="sw-color" style="background:#09091a"></div><div class="sw-info"><div class="sw-name">BG Alt</div><div class="sw-hex">#09091a</div></div></div>
-    <div class="sw" onclick="copyHex('#0f0f20')"><div class="sw-color" style="background:#0f0f20"></div><div class="sw-info"><div class="sw-name">Surface</div><div class="sw-hex">#0f0f20</div></div></div>
-    <div class="sw" onclick="copyHex('#131328')"><div class="sw-color" style="background:#131328"></div><div class="sw-info"><div class="sw-name">Panel</div><div class="sw-hex">#131328</div></div></div>
-    <div class="sw" onclick="copyHex('#1a1a35')"><div class="sw-color" style="background:#1a1a35"></div><div class="sw-info"><div class="sw-name">Raised</div><div class="sw-hex">#1a1a35</div></div></div>
+  <div class="rl">Backgrounds — спільний базис з Plurals Tech</div>
+  <div class="g3">
+    <div class="sw"><div class="sw-color" style="background:#06060f"></div><div class="sw-info"><div class="sw-name">Void</div><div class="sw-hex">#06060f</div><div class="sw-role">App background</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#0f0f1a"></div><div class="sw-info"><div class="sw-name">Surface</div><div class="sw-hex">#0f0f1a</div><div class="sw-role">Cards, feed bg</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#1c1528"></div><div class="sw-info"><div class="sw-name">Raised</div><div class="sw-hex">#1c1528</div><div class="sw-role">Elevated elements</div></div></div>
   </div>
 
-  <div class="rl">Gold — Play Demo CTA (єдина основна CTA на feed)</div>
-  <div class="sw-grid" style="margin-bottom:8px">
-    <div class="sw" onclick="copyHex('#f0a30a')"><div class="sw-color" style="background:#f0a30a"></div><div class="sw-info"><div class="sw-name">Gold</div><div class="sw-hex">#f0a30a</div></div></div>
-    <div class="sw" onclick="copyHex('#ffc72c')"><div class="sw-color" style="background:#ffc72c"></div><div class="sw-info"><div class="sw-name">Gold Light</div><div class="sw-hex">#ffc72c</div></div></div>
-    <div class="sw" onclick="copyHex('#c47d00')"><div class="sw-color" style="background:#c47d00"></div><div class="sw-info"><div class="sw-name">Gold Dark</div><div class="sw-hex">#c47d00</div></div></div>
-    <div class="sw" onclick="copyHex('rgba(240,163,10,.14)')"><div class="sw-color" style="background:rgba(240,163,10,.14);border-bottom:1px solid var(--b1)"></div><div class="sw-info"><div class="sw-name">Gold Dim</div><div class="sw-hex">rgba 14%</div></div></div>
-  </div>
-  <div style="font-size:11px;color:var(--dim);margin-bottom:20px">Gold Dark #c47d00 — використовуй на білому фоні замість #f0a30a</div>
-
-  <div class="rl">Green — Play Real CTA (з'являється після демо)</div>
-  <div class="sw-grid" style="margin-bottom:20px">
-    <div class="sw" onclick="copyHex('#00c853')"><div class="sw-color" style="background:#00c853"></div><div class="sw-info"><div class="sw-name">Green</div><div class="sw-hex">#00c853</div></div></div>
-    <div class="sw" onclick="copyHex('#00e676')"><div class="sw-color" style="background:#00e676"></div><div class="sw-info"><div class="sw-name">Green Light</div><div class="sw-hex">#00e676</div></div></div>
-    <div class="sw" onclick="copyHex('rgba(0,200,83,.14)')"><div class="sw-color" style="background:rgba(0,200,83,.14);border-bottom:1px solid var(--b1)"></div><div class="sw-info"><div class="sw-name">Green Dim</div><div class="sw-hex">rgba 14%</div></div></div>
+  <div class="rl">Brand — Cherry Red · демо, кнопки, акценти</div>
+  <div class="g3">
+    <div class="sw"><div class="sw-color" style="background:#8b0d1e"></div><div class="sw-info"><div class="sw-name">Cherry Dark</div><div class="sw-hex">#8b0d1e</div><div class="sw-role">Pressed state</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#c0132b"></div><div class="sw-info"><div class="sw-name">Cherry ★</div><div class="sw-hex">#c0132b</div><div class="sw-role">Primary brand</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#ff3f5c"></div><div class="sw-info"><div class="sw-name">Cherry Light</div><div class="sw-hex">#ff3f5c</div><div class="sw-role">Text, glow, "feed"</div></div></div>
   </div>
 
-  <div class="rl">Violet — brand UI (rings, теги, Studio icon)</div>
-  <div class="sw-grid" style="margin-bottom:20px">
-    <div class="sw" onclick="copyHex('#6b5eff')"><div class="sw-color" style="background:#6b5eff"></div><div class="sw-info"><div class="sw-name">Violet</div><div class="sw-hex">#6b5eff</div></div></div>
-    <div class="sw" onclick="copyHex('#8b7fff')"><div class="sw-color" style="background:#8b7fff"></div><div class="sw-info"><div class="sw-name">Violet Light</div><div class="sw-hex">#8b7fff</div></div></div>
-    <div class="sw" onclick="copyHex('rgba(107,94,255,.12)')"><div class="sw-color" style="background:rgba(107,94,255,.12);border-bottom:1px solid var(--b1)"></div><div class="sw-info"><div class="sw-name">Violet Dim</div><div class="sw-hex">rgba 12%</div></div></div>
+  <div class="rl">Conversion — Green · тільки Real Money CTA</div>
+  <div class="g2">
+    <div class="sw"><div class="sw-color" style="background:#00d166"></div><div class="sw-info"><div class="sw-name">Green ★</div><div class="sw-hex">#00d166</div><div class="sw-role">Real Money button solid</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#00f076"></div><div class="sw-info"><div class="sw-name">Green Light</div><div class="sw-hex">#00f076</div><div class="sw-role">Glow, outline text</div></div></div>
   </div>
 
-  <div class="rl">Utility</div>
-  <div class="sw-grid">
-    <div class="sw" onclick="copyHex('#ff3c64')"><div class="sw-color" style="background:#ff3c64"></div><div class="sw-info"><div class="sw-name">Like / Heart</div><div class="sw-hex">#ff3c64</div></div></div>
-    <div class="sw" onclick="copyHex('#ffffff')"><div class="sw-color" style="background:#ffffff;border-bottom:1px solid var(--b1)"></div><div class="sw-info"><div class="sw-name">White</div><div class="sw-hex">#ffffff</div></div></div>
-    <div class="sw" onclick="copyHex('#e4e4f0')"><div class="sw-color" style="background:#e4e4f0"></div><div class="sw-info"><div class="sw-name">Off-white</div><div class="sw-hex">#e4e4f0</div></div></div>
-    <div class="sw" onclick="copyHex('#9898b8')"><div class="sw-color" style="background:#9898b8"></div><div class="sw-info"><div class="sw-name">Mid</div><div class="sw-hex">#9898b8</div></div></div>
+  <div class="rl">Reward — Gold · баланс 🍒, нагороди, хедер</div>
+  <div class="g2">
+    <div class="sw"><div class="sw-color" style="background:#f0a30a"></div><div class="sw-info"><div class="sw-name">Gold ★</div><div class="sw-hex">#f0a30a</div><div class="sw-role">Balance, cherry count</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#ffc72c"></div><div class="sw-info"><div class="sw-name">Gold Light</div><div class="sw-hex">#ffc72c</div><div class="sw-role">Balance text (#ffd76a)</div></div></div>
   </div>
 
-  <div class="rl" style="margin-top:28px">Color roles — що де</div>
+  <div class="rl">Alert · тільки 18+ badge і warnings</div>
+  <div class="sw" style="max-width:180px"><div class="sw-color" style="background:#f0a30a"></div><div class="sw-info"><div class="sw-name">Alert</div><div class="sw-hex">#f0a30a</div><div class="sw-role">18+ · warnings only</div></div></div>
+
+  <div class="rl">Text</div>
+  <div class="g3">
+    <div class="sw"><div class="sw-color" style="background:#ede8f0"></div><div class="sw-info"><div class="sw-name">Off White</div><div class="sw-hex">#ede8f0</div><div class="sw-role">Primary text</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#9a8fa8"></div><div class="sw-info"><div class="sw-name">Mid</div><div class="sw-hex">#9a8fa8</div><div class="sw-role">Secondary text</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#554d60"></div><div class="sw-info"><div class="sw-name">Dim</div><div class="sw-hex">#554d60</div><div class="sw-role">Hints, disabled</div></div></div>
+  </div>
+
+  <div class="rl">Color → Function map</div>
   <div class="card">
-    <div class="row"><div style="width:24px;height:24px;border-radius:5px;background:var(--gold);flex-shrink:0"></div><div><div style="font-size:12px;font-weight:500;color:var(--off)">Gold — Play Demo CTA</div><div style="font-size:11px;color:var(--dim)">Тільки кнопка Play Demo. Більше нічого.</div></div></div>
-    <div class="row"><div style="width:24px;height:24px;border-radius:5px;background:var(--green);flex-shrink:0"></div><div><div style="font-size:12px;font-weight:500;color:var(--off)">Green — Play Real CTA</div><div style="font-size:11px;color:var(--dim)">З'являється після демо як conversion CTA. Deep link → казино.</div></div></div>
-    <div class="row"><div style="width:24px;height:24px;border-radius:5px;background:var(--violet);flex-shrink:0"></div><div><div style="font-size:12px;font-weight:500;color:var(--off)">Violet — brand UI</div><div style="font-size:11px;color:var(--dim)">Studio rings icon, game tag chip, nav active state. НЕ кнопки.</div></div></div>
-    <div class="row"><div style="width:24px;height:24px;border-radius:5px;background:var(--like);flex-shrink:0"></div><div><div style="font-size:12px;font-weight:500;color:var(--off)">Pink/Red — Like active state</div><div style="font-size:11px;color:var(--dim)">Тільки для лайку в активному стані.</div></div></div>
-    <div class="row"><div style="width:24px;height:24px;border-radius:5px;background:var(--green2);flex-shrink:0"></div><div><div style="font-size:12px;font-weight:500;color:var(--off)">Green light — Live badge dot</div><div style="font-size:11px;color:var(--dim)">Мигаючий dot в LIVE badge. Показує активну гру зараз.</div></div></div>
+    <div class="row"><div style="width:10px;height:10px;border-radius:50%;background:#c0132b;flex-shrink:0"></div><span style="font-size:11px;color:var(--mid)">Cherry Red → <strong style="color:var(--off)">Демо кнопки, бренд, логотип, іконки</strong></span></div>
+    <div class="row"><div style="width:10px;height:10px;border-radius:50%;background:#00d166;flex-shrink:0"></div><span style="font-size:11px;color:var(--mid)">Green → <strong style="color:var(--off)">Real Money CTA тільки (Play Real)</strong></span></div>
+    <div class="row"><div style="width:10px;height:10px;border-radius:50%;background:#f0a30a;flex-shrink:0"></div><span style="font-size:11px;color:var(--mid)">Gold → <strong style="color:var(--off)">Баланс 🍒, нагороди, хедер кількість</strong></span></div>
+    <div class="row"><div style="width:10px;height:10px;border-radius:50%;background:#f0a30a;border:2px solid #fff3;flex-shrink:0"></div><span style="font-size:11px;color:var(--mid)">Alert (той самий gold) → <strong style="color:var(--off)">18+ badge, warnings</strong></span></div>
   </div>
 </div>
 
 <!-- ═══ TYPOGRAPHY ═══ -->
 <div class="sec" id="tab-type">
   <div class="eyebrow">Typography</div>
-  <div class="h1">Шрифти</div>
-  <p class="desc">Ті самі шрифти що й PLURALS TECH. Unbounded для назв ігор і CTA кнопок. Instrument Sans для UI. DM Mono для множників і цифр.</p>
+  <div class="h1">Type System</div>
+  <p class="desc">Nunito для заголовків і wordmark. Instrument Sans 700 для CTA кнопок — комфортно читається EN і UA. DM Mono для цифр і статистики.</p>
 
-  <div class="rl">Unbounded — назви ігор і CTA (Latin + Кирилиця)</div>
-  <div class="tr"><div style="font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;color:var(--white);letter-spacing:-.03em">Aviator</div><div class="tm">800 · game title</div></div>
-  <div class="tr"><div style="font-family:'Unbounded',sans-serif;font-size:26px;font-weight:800;color:var(--white);letter-spacing:-.03em">Авіатор</div><div class="tm">800 · game title · Кирилиця</div></div>
+  <div class="rl">Display — Nunito (заголовки, wordmark)</div>
   <div class="tr">
-    <div style="background:rgba(240,163,10,.14);border:1.5px solid rgba(240,163,10,.45);border-radius:999px;padding:9px 18px 9px 9px;display:inline-flex;align-items:center;gap:7px;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;color:#f0a30a">
-      <svg width="18" height="18" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/></svg>
-      Play Demo
-    </div>
-    <div class="tm">Unbounded 700 · CTA button</div>
+    <div style="display:inline-flex;align-items:flex-start"><span style="font-family:'Nunito',sans-serif;font-size:26px;font-weight:900;color:#fff;letter-spacing:-.01em;line-height:1">CHERRY</span><span style="font-family:'Instrument Sans',sans-serif;font-style:italic;font-weight:600;font-size:14px;color:#ff3f5c;margin-left:3px;position:relative;top:-0.15em;line-height:1">feed</span></div>
+    <div class="tm">Nunito 900 · 26px + Instrument Italic 600 · 14px · top:-0.15em · Wordmark</div>
   </div>
   <div class="tr">
-    <div style="background:rgba(240,163,10,.14);border:1.5px solid rgba(240,163,10,.45);border-radius:999px;padding:9px 18px 9px 9px;display:inline-flex;align-items:center;gap:7px;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;color:#f0a30a">
-      <svg width="18" height="18" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/></svg>
-      Грати Демо
-    </div>
-    <div class="tm">Unbounded 700 · Кирилиця</div>
+    <div style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:800;color:#fff">Gates of Olympus</div>
+    <div class="tm">Nunito 800 · 22px · Game title H1</div>
+  </div>
+  <div class="tr">
+    <div style="font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:var(--mid);letter-spacing:.04em;text-transform:uppercase">DEMO BALANCE</div>
+    <div class="tm">Nunito 700 · 14px · Eyebrows, screen labels</div>
   </div>
 
-  <div class="rl">DM Mono — множники і дані</div>
-  <div class="tr"><div style="font-family:'DM Mono',monospace;font-size:42px;font-weight:500;color:rgba(255,255,255,.07);letter-spacing:-.03em;line-height:1">×47</div><div class="tm">bg multiplier</div></div>
-  <div class="tr"><div style="font-family:'DM Mono',monospace;font-size:20px;font-weight:500;color:var(--violet2)">×183.4</div><div class="tm">live multiplier</div></div>
-
-  <div class="rl">Instrument Sans — UI і субтитри</div>
-  <div class="tr"><div style="font-family:'Instrument Sans',sans-serif;font-size:12px;color:var(--mid)">Spribe · Crash Game</div><div class="tm">400 · provider sub</div></div>
-  <div class="tr"><div style="font-family:'Instrument Sans',sans-serif;font-size:12px;color:var(--mid)">Spribe · Краш-гра</div><div class="tm">400 · Кирилиця</div></div>
-  <div class="tr"><div style="font-family:'Instrument Sans',sans-serif;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--violet2)">CRASH · КРАШ</div><div class="tm">600 · game tag</div></div>
-
-  <div class="rl">Де який шрифт</div>
-  <div class="card">
-    <div class="row"><div style="font-size:11px;font-weight:500;color:var(--gold);min-width:120px">Unbounded</div><div style="font-size:12px;color:var(--mid)">Назва гри, кнопки Play Demo / Play Real, великі заголовки</div></div>
-    <div class="row"><div style="font-size:11px;font-weight:500;color:var(--off);min-width:120px">Instrument Sans</div><div style="font-size:12px;color:var(--mid)">Provider sub, опис гри, labels, action label під іконками</div></div>
-    <div class="row"><div style="font-family:var(--fm);font-size:11px;color:var(--mid);min-width:120px">DM Mono</div><div style="font-size:12px;color:var(--mid)">Live multiplier (×47.2), background великий ×47, лічильники</div></div>
+  <div class="rl">Body — Instrument Sans (текст, підписи, EN + UA)</div>
+  <div class="tr">
+    <div style="font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;color:#ede8f0">Play demo. Win real. No deposit needed.</div>
+    <div class="tm">Instrument Sans 600 · 15px · EN subheadings</div>
   </div>
-</div>
-
-<!-- ═══ FEED UI ═══ -->
-<div class="sec" id="tab-feed">
-  <div class="eyebrow">Feed UI</div>
-  <div class="h1">Екран Feed</div>
-  <p class="desc">На базі CherryFeed v15. Без логотипу зверху — контент = canvas. Права панель: Like · Real · Share (bare SVG). Navbar: rings = Feed, filled gold pill = Play Demo, Soon.</p>
-
-  <div class="phone-wrap">
-
-    <!-- Latin phone -->
-    <div>
-      <div style="font-size:9px;color:var(--dim);text-align:center;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em">Latin</div>
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="feed-bg"></div>
-        <div class="feed-art"><div class="feed-art-inner">🏛️</div></div>
-        <div class="feed-topbar"></div>
-
-        <!-- Live badge -->
-        <div class="feed-live"><div class="feed-live-dot"></div>LIVE ×47.2</div>
-
-        <!-- Provider badge -->
-        <div class="feed-provider-badge">SPRIBE</div>
-
-        <!-- Right actions: Like · Real · Share -->
-        <div class="feed-actions">
-          <div class="act-btn" id="like-en" onclick="toggleLike('en')">
-            <svg width="28" height="28" viewBox="0 0 24 24"><path id="heart-en" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(228,228,240,.9)"/></svg>
-            <span class="act-count" id="cnt-en">4.2K</span>
-            <span class="act-label">Like</span>
-          </div>
-          <div class="act-btn" id="real-en" onclick="toggleReal('en')">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <circle id="real-circle-en" cx="12" cy="12" r="9" stroke="rgba(228,228,240,.85)" stroke-width="1.5" fill="none"/>
-              <path id="real-path-en" d="M10 8.5l5 3.5-5 3.5V8.5z" fill="rgba(228,228,240,.85)"/>
-            </svg>
-            <span class="act-label" id="real-label-en">Real</span>
-          </div>
-          <div class="act-btn">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(228,228,240,.85)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5" fill="none"/><circle cx="6" cy="12" r="2.5" fill="none"/><circle cx="18" cy="19" r="2.5" fill="none"/><line x1="8.4" y1="10.7" x2="15.6" y2="6.3"/><line x1="8.4" y1="13.3" x2="15.6" y2="17.7"/></svg>
-            <span class="act-label">Share</span>
-          </div>
-        </div>
-
-        <!-- Bottom info -->
-        <div class="feed-bottom-info">
-          <div class="feed-title">Aviator</div>
-          <div class="feed-desc">Cash out before the plane flies away</div>
-        </div>
-
-        <!-- Navbar -->
-        <div class="feed-navbar">
-          <div class="nav-tab">
-            <svg width="22" height="22" viewBox="0 0 34 34" fill="none">
-              <circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/>
-              <circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/>
-              <circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/>
-            </svg>
-            <span class="nav-tab-label active">Feed</span>
-          </div>
-          <button class="play-demo-btn">Play Demo</button>
-          <div class="nav-tab">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="2" stroke="rgba(152,152,184,.5)" stroke-width="1.5"/><path d="M3 9h18" stroke="rgba(152,152,184,.5)" stroke-width="1.5"/><path d="M8 2v4M16 2v4" stroke="rgba(152,152,184,.5)" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="14" r="1" fill="rgba(152,152,184,.5)"/></svg>
-            <span class="nav-tab-label">Soon</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Cyrillic phone -->
-    <div>
-      <div style="font-size:9px;color:var(--dim);text-align:center;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em">Кирилиця</div>
-      <div class="phone">
-        <div class="phone-notch"></div>
-        <div class="feed-bg" style="background:linear-gradient(160deg,#1a0020 0%,#0a0a30 45%,#001520 100%)"></div>
-        <div class="feed-art"><div class="feed-art-inner" style="border-color:rgba(107,94,255,.2)">✈️</div></div>
-        <div class="feed-topbar"></div>
-
-        <div class="feed-live"><div class="feed-live-dot"></div>LIVE ×183</div>
-        <div class="feed-provider-badge">SPRIBE</div>
-
-        <div class="feed-actions">
-          <div class="act-btn" id="like-ua" onclick="toggleLike('ua')">
-            <svg width="28" height="28" viewBox="0 0 24 24"><path id="heart-ua" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(228,228,240,.9)"/></svg>
-            <span class="act-count" id="cnt-ua">1.8K</span>
-            <span class="act-label">Лайк</span>
-          </div>
-          <div class="act-btn" id="real-ua" onclick="toggleReal('ua')">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <circle id="real-circle-ua" cx="12" cy="12" r="9" stroke="rgba(228,228,240,.85)" stroke-width="1.5" fill="none"/>
-              <path id="real-path-ua" d="M10 8.5l5 3.5-5 3.5V8.5z" fill="rgba(228,228,240,.85)"/>
-            </svg>
-            <span class="act-label" id="real-label-ua">Реал</span>
-          </div>
-          <div class="act-btn">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(228,228,240,.85)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5" fill="none"/><circle cx="6" cy="12" r="2.5" fill="none"/><circle cx="18" cy="19" r="2.5" fill="none"/><line x1="8.4" y1="10.7" x2="15.6" y2="6.3"/><line x1="8.4" y1="13.3" x2="15.6" y2="17.7"/></svg>
-            <span class="act-label">Поділ.</span>
-          </div>
-        </div>
-
-        <div class="feed-bottom-info">
-          <div class="feed-title">Авіатор</div>
-          <div class="feed-desc">Виведи гроші до того як літак полетить</div>
-        </div>
-
-        <div class="feed-navbar">
-          <div class="nav-tab">
-            <svg width="22" height="22" viewBox="0 0 34 34" fill="none">
-              <circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/>
-              <circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/>
-              <circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/>
-            </svg>
-            <span class="nav-tab-label active">Стрічка</span>
-          </div>
-          <button class="play-demo-btn">Грати Демо</button>
-          <div class="nav-tab">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="2" stroke="rgba(152,152,184,.5)" stroke-width="1.5"/><path d="M3 9h18" stroke="rgba(152,152,184,.5)" stroke-width="1.5"/><path d="M8 2v4M16 2v4" stroke="rgba(152,152,184,.5)" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="14" r="1" fill="rgba(152,152,184,.5)"/></svg>
-            <span class="nav-tab-label">Скоро</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Annotations -->
-    <div style="display:flex;flex-direction:column;gap:12px;padding-top:40px;min-width:180px">
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--green2);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Live badge</div><div style="font-size:10px;color:var(--dim)">Green dot · активна гра. Top left.</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--mid);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Provider badge</div><div style="font-size:10px;color:var(--dim)">Назва студії. Top right. Без логотипу.</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--like);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Like</div><div style="font-size:10px;color:var(--dim)">Bare SVG · #ff3c64 в active. Клікабельно.</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--green2);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Real</div><div style="font-size:10px;color:var(--dim)">Play icon · green в active. Deep link → казино.</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:rgba(228,228,240,.7);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Share</div><div style="font-size:10px;color:var(--dim)">Bare SVG. Стандартний.</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:3px;background:var(--gold);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Play Demo — filled gold pill</div><div style="font-size:10px;color:var(--dim)">Full-width navbar CTA. Unbounded 700. Black text на gold bg.</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Feed nav — rings icon</div><div style="font-size:10px;color:var(--dim)">Gold rings = PLURALS = feed. Асоціація з брендом.</div></div>
-      </div>
-    </div>
-
+  <div class="tr">
+    <div style="font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;color:#ede8f0">Грай демо. Вигравай реально. Без депозиту.</div>
+    <div class="tm">Instrument Sans 600 · 15px · UA subheadings ✓ читабельно</div>
+  </div>
+  <div class="tr">
+    <div style="font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:400;color:var(--mid)">Pragmatic Play · 96.5% RTP · High volatility</div>
+    <div class="tm">Instrument Sans 400 · 13px · Meta, labels</div>
+  </div>
+  <div class="tr">
+    <div style="font-family:'Instrument Sans',sans-serif;font-size:11px;font-weight:400;color:var(--dim)">18+ · Грай відповідально · Play responsibly</div>
+    <div class="tm">Instrument Sans 400 · 11px · Legal, fine print</div>
   </div>
 
-  <div style="background:rgba(240,163,10,.06);border:1px solid rgba(240,163,10,.15);border-radius:10px;padding:12px 14px;margin-top:20px">
-    <div style="font-size:10px;font-weight:600;color:var(--gold);margin-bottom:6px">Структура екрану — чому саме так</div>
-    <div style="font-size:12px;color:var(--mid);line-height:1.7">
-      <b style="color:var(--off)">Без логотипу зверху</b> — контент = canvas. Гравець фокусується на грі.<br>
-      <b style="color:var(--off)">Real в правій панелі</b> — швидкий доступ з будь-якого моменту. Клік → deep link → казино.<br>
-      <b style="color:var(--off)">Play Demo в navbar</b> — thumb zone, завжди доступний, filled gold = неможливо пропустити.
-    </div>
+  <div class="rl">Mono — DM Mono (числа, баланс, статистика)</div>
+  <div class="tr">
+    <div style="font-family:'DM Mono',monospace;font-size:24px;font-weight:500;color:#ffd76a">₴ 1,000.00</div>
+    <div class="tm">DM Mono 500 · 24px · Demo balance</div>
   </div>
-</div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Share</div><div style="font-size:10px;color:var(--dim)">Bare SVG без кола</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--violet2);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Studio / Provider</div><div style="font-size:10px;color:var(--dim)">Rounded square · violet rings</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Rings nav icon — Feed</div><div style="font-size:10px;color:var(--dim)">Gold rings = Feed tab. Асоціація: rings = стрічка PLURALS</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:3px;background:var(--gold);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Play Demo — filled gold pill</div><div style="font-size:10px;color:var(--dim)">Filled, чорний текст, без іконки. Максимальний contrast.</div></div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:flex-start">
-        <div style="width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;margin-top:4px"></div>
-        <div><div style="font-size:11px;font-weight:500;color:var(--off)">Play Real</div><div style="font-size:10px;color:var(--dim)">З'являється тільки після демо. Green pill.</div></div>
-      </div>
-    </div>
-
+  <div class="tr">
+    <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--mid)">5000x · 96.5% · x6 bonus rounds</div>
+    <div class="tm">DM Mono 400 · 13px · Game stats grid</div>
   </div>
 </div>
 
 <!-- ═══ BUTTONS ═══ -->
 <div class="sec" id="tab-buttons">
-  <div class="eyebrow">Buttons</div>
-  <div class="h1">Кнопки</div>
-  <p class="desc">Два primary CTA. Play Demo = Gold pill (feed). Play Real = Green pill (після демо). Обидва outline style — не filled.</p>
+  <div class="eyebrow">Button System</div>
+  <div class="h1">Buttons</div>
+  <p class="desc">Cherry = демо. Green = реальні гроші. Instrument Sans 700 — читабельний для EN і UA. Брендована іконка вишні в кожній demo кнопці.</p>
 
-  <div class="rl">Play Demo — Gold outline pill (primary feed CTA)</div>
-  <div class="btn-row">
-    <button class="btn-demo btn-sm">
-      <svg width="14" height="14" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.6" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.6" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.6" fill="none"/></svg>
-      Play Demo
+  <div class="rl">Demo CTA — Cherry + брендована іконка</div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+    <button class="btn-demo" onclick="toast('Demo! 🍒')">
+      <svg width="20" height="22" viewBox="0 0 169.31 182.92" fill="none" style="flex-shrink:0">
+        <path d="M53.23,3c2.84,0,5.7.33,8.48.91.89.19,1.78.43,2.67.62-1.12,9.32-6.12,18.28-14.24,23.22-4.88,2.97-10.51,4.28-16.22,4.28-.27,0-.55,0-.82,0,3.54,3.24,6.48,7.1,8.83,11.29l-5.97,5.53c-1.96-2.17-4.1-4.2-6.43-5.97-4.22-3.21-10.62-6.69-16.2-6.69-.37,0-.74.02-1.1.05-1.69.15-2.62,1.17-4.1,1.73-.75.28-1.45.44-2.08.44-1.29,0-2.29-.68-2.75-2.41-.12-.43-.26-1.16-.29-1.59v-1.29c.17-2.63,1.4-6.75,3.18-8.74.93-1.04,1.64-1.23,3.02-1.3.35-.02.71-.03,1.07-.03,3.69,0,8.13.88,11.45,2.08,1.41.51,2.76,1.23,4.15,1.73,1.16-7.98,5.32-15.54,12.24-19.84,4.58-2.85,9.82-4,15.12-4M53.23,0c-6.33,0-11.95,1.5-16.7,4.45-6.3,3.92-10.87,10.43-12.87,18.2-.3-.12-.6-.24-.92-.36-3.85-1.39-8.63-2.26-12.47-2.26-.42,0-.83,0-1.22.03-1.97.1-3.51.52-5.1,2.29C1.66,24.91.21,29.7,0,32.91v1.61c.06.67.25,1.59.4,2.15.78,2.9,2.89,4.63,5.65,4.63.98,0,2-.21,3.14-.64.77-.29,1.41-.66,1.92-.95.66-.38,1-.56,1.38-.6.27-.02.55-.04.84-.04,4.72,0,10.52,3.14,14.38,6.08,2.04,1.55,4.06,3.43,6.02,5.6l2.04,2.25,2.23-2.06,5.97-5.53,1.74-1.61-1.16-2.06c-1.47-2.61-3.11-5.03-4.91-7.23,4.39-.67,8.49-2.12,12.05-4.29,8.51-5.17,14.36-14.68,15.66-25.42l.33-2.71-2.67-.58c-.39-.08-.77-.18-1.15-.27-.51-.13-1.02-.25-1.54-.36C59.22.33,56.16,0,53.23,0Z" fill="rgba(255,255,255,.9)"/>
+        <circle cx="91.05" cy="104.66" r="75.26" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.9)" stroke-width="3"/>
+        <path d="M65.96,132.85v-56.38c0-4.45,4.76-7.28,8.67-5.16l51.95,28.19c4.09,2.22,4.09,8.09,0,10.31l-51.95,28.19c-3.91,2.12-8.67-.71-8.67-5.16Z" fill="white"/>
+      </svg>
+      Play Free · Грай безкоштовно
     </button>
-    <button class="btn-demo">
-      <svg width="18" height="18" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/></svg>
-      Play Demo
+    <button class="btn-demo-outline" onclick="toast('Demo outline!')">
+      <svg width="18" height="20" viewBox="0 0 169.31 182.92" fill="none" style="flex-shrink:0">
+        <path d="M53.23,3c2.84,0,5.7.33,8.48.91.89.19,1.78.43,2.67.62-1.12,9.32-6.12,18.28-14.24,23.22-4.88,2.97-10.51,4.28-16.22,4.28-.27,0-.55,0-.82,0,3.54,3.24,6.48,7.1,8.83,11.29l-5.97,5.53c-1.96-2.17-4.1-4.2-6.43-5.97-4.22-3.21-10.62-6.69-16.2-6.69-.37,0-.74.02-1.1.05-1.69.15-2.62,1.17-4.1,1.73-.75.28-1.45.44-2.08.44-1.29,0-2.29-.68-2.75-2.41-.12-.43-.26-1.16-.29-1.59v-1.29c.17-2.63,1.4-6.75,3.18-8.74.93-1.04,1.64-1.23,3.02-1.3.35-.02.71-.03,1.07-.03,3.69,0,8.13.88,11.45,2.08,1.41.51,2.76,1.23,4.15,1.73,1.16-7.98,5.32-15.54,12.24-19.84,4.58-2.85,9.82-4,15.12-4M53.23,0c-6.33,0-11.95,1.5-16.7,4.45-6.3,3.92-10.87,10.43-12.87,18.2-.3-.12-.6-.24-.92-.36-3.85-1.39-8.63-2.26-12.47-2.26-.42,0-.83,0-1.22.03-1.97.1-3.51.52-5.1,2.29C1.66,24.91.21,29.7,0,32.91v1.61c.06.67.25,1.59.4,2.15.78,2.9,2.89,4.63,5.65,4.63.98,0,2-.21,3.14-.64.77-.29,1.41-.66,1.92-.95.66-.38,1-.56,1.38-.6.27-.02.55-.04.84-.04,4.72,0,10.52,3.14,14.38,6.08,2.04,1.55,4.06,3.43,6.02,5.6l2.04,2.25,2.23-2.06,5.97-5.53,1.74-1.61-1.16-2.06c-1.47-2.61-3.11-5.03-4.91-7.23,4.39-.67,8.49-2.12,12.05-4.29,8.51-5.17,14.36-14.68,15.66-25.42l.33-2.71-2.67-.58c-.39-.08-.77-.18-1.15-.27-.51-.13-1.02-.25-1.54-.36C59.22.33,56.16,0,53.23,0Z" fill="#ff3f5c"/>
+        <circle cx="91.05" cy="104.66" r="75.26" fill="rgba(192,19,43,.1)" stroke="#ff3f5c" stroke-width="3"/>
+        <path d="M65.96,132.85v-56.38c0-4.45,4.76-7.28,8.67-5.16l51.95,28.19c4.09,2.22,4.09,8.09,0,10.31l-51.95,28.19c-3.91,2.12-8.67-.71-8.67-5.16Z" fill="#ff3f5c"/>
+      </svg>
+      Play Demo · Грай демо
     </button>
-    <button class="btn-demo btn-lg">
-      <svg width="22" height="22" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/></svg>
-      Play Demo
+  </div>
+
+  <div class="rl">Real Money CTA — Green</div>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+    <button class="btn-real" onclick="toast('Real money! 💚')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#021a0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+      Play Real · На реальні гроші
+    </button>
+    <button class="btn-real-outline" onclick="toast('Outline!')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f076" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+      Play for Real Money
     </button>
   </div>
-  <div style="background:var(--panel);border:1px solid var(--b2);border-radius:10px;padding:12px 14px;margin-bottom:16px">
-    <div style="font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Кирилиця</div>
-    <div class="btn-row" style="margin-bottom:0">
-      <button class="btn-demo btn-sm"><svg width="14" height="14" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.6" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.6" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.6" fill="none"/></svg>Демо</button>
-      <button class="btn-demo"><svg width="18" height="18" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.5" fill="none"/></svg>Грати Демо</button>
+
+  <div class="rl">Ghost / Secondary</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+    <button class="btn-ghost" onclick="toast('Back')">← Back · Назад</button>
+    <button class="btn-ghost" onclick="toast('Continue')">Continue demo · Продовжити</button>
+  </div>
+
+  <div class="rl">Icon actions (Feed side panel)</div>
+  <div style="display:flex;gap:14px;margin-bottom:20px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+      <div class="btn-icon" onclick="toast('Liked! ❤️')">❤️</div>
+      <span style="font-size:10px;font-weight:700;color:var(--off)">2.4K</span>
+      <span style="font-size:9px;color:var(--dim)">Like</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+      <div class="btn-icon" onclick="toast('Real! 🎯')">🎯</div>
+      <span style="font-size:9px;color:var(--dim)">Real</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+      <div class="btn-icon" onclick="toast('Share!')">🔗</div>
+      <span style="font-size:9px;color:var(--dim)">Share</span>
     </div>
   </div>
 
-  <div class="rl">Play Real — Green outline pill (conversion CTA після демо)</div>
-  <div class="btn-row">
-    <button class="btn-real btn-sm">Play Real</button>
-    <button class="btn-real">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="#00e676"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
-      Play Real
-    </button>
-    <button class="btn-real btn-lg">Play Real — ×47 could be yours</button>
-  </div>
-  <div style="background:var(--panel);border:1px solid var(--b2);border-radius:10px;padding:12px 14px;margin-bottom:16px">
-    <div style="font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Кирилиця</div>
-    <div class="btn-row" style="margin-bottom:0">
-      <button class="btn-real btn-sm">На гроші</button>
-      <button class="btn-real">Грати на реальні</button>
-    </div>
-  </div>
+  <div class="rl">Alert badge</div>
+  <span class="badge-alert">⚠ 18+ · Грай відповідально · Play responsibly</span>
 
-  <div class="rl">Правила</div>
-  <div class="card">
-    <div class="row"><div style="font-size:11px;font-weight:500;color:var(--gold);min-width:90px">Play Demo</div><div style="font-size:12px;color:var(--mid)">Основна CTA на feed. Full-width navbar. Filled gold. Thumb zone. Unbounded 700. Black text.</div></div>
-    <div class="row"><div style="font-size:11px;font-weight:500;color:var(--green2);min-width:90px">Play Real</div><div style="font-size:12px;color:var(--mid)">З'являється після демо-сесії. Та сама кнопка в navbar — але змінює колір на green. Deep link → казино.</div></div>
-    <div class="row"><div style="font-size:11px;font-weight:500;color:#ff4444;min-width:90px">Ніколи</div><div style="font-size:12px;color:var(--mid)">Не стави Demo і Real одночасно. Не роби outline варіант для navbar CTA. Не міняй шрифт.</div></div>
-  </div>
-
-  <div class="rl">Два стани navbar CTA — система кольорів</div>
-
-  <!-- State comparison -->
-  <div class="g2" style="margin-bottom:20px">
-
-    <!-- STATE 1 — Demo -->
-    <div>
-      <div style="font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">State 1 — Feed / Demo mode</div>
-      <div style="background:#0A0A0D;border-radius:16px;padding:14px;border:1px solid rgba(240,163,10,.15)">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:44px">
-            <svg width="20" height="20" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#f0a30a" stroke-width="1.4" fill="none"/></svg>
-            <span style="font-size:9px;color:#f0a30a;font-family:'Instrument Sans',sans-serif;font-weight:500">Feed</span>
-          </div>
-          <button class="play-demo-btn" style="font-size:10px;padding:10px 16px!important">Play Demo</button>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:44px">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="2" stroke="rgba(152,152,184,.5)" stroke-width="1.5"/><path d="M3 9h18" stroke="rgba(152,152,184,.5)" stroke-width="1.5"/><path d="M8 2v4M16 2v4" stroke="rgba(152,152,184,.5)" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="14" r="1" fill="rgba(152,152,184,.5)"/></svg>
-            <span style="font-size:9px;color:rgba(152,152,184,.6);font-family:'Instrument Sans',sans-serif;font-weight:500">Soon</span>
-          </div>
-        </div>
-      </div>
-      <div style="font-size:11px;color:var(--mid);margin-top:8px;line-height:1.5">Gold navbar = гравець в демо або скролить feed. Безпечна зона, без грошей.</div>
-    </div>
-
-    <!-- STATE 2 — Real -->
-    <div>
-      <div style="font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">State 2 — Real money mode</div>
-      <div style="background:#0A0A0D;border-radius:16px;padding:14px;border:1px solid rgba(0,200,83,.15)">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:44px">
-            <svg width="20" height="20" viewBox="0 0 34 34" fill="none"><circle cx="17" cy="12" r="8.5" stroke="#00c853" stroke-width="1.4" fill="none"/><circle cx="11.5" cy="22" r="8.5" stroke="#00c853" stroke-width="1.4" fill="none"/><circle cx="22.5" cy="22" r="8.5" stroke="#00c853" stroke-width="1.4" fill="none"/></svg>
-            <span style="font-size:9px;color:#00c853;font-family:'Instrument Sans',sans-serif;font-weight:500">Feed</span>
-          </div>
-          <button class="play-real-btn" style="font-size:10px;padding:10px 16px!important">Play Real</button>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:44px">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="2" stroke="rgba(152,152,184,.5)" stroke-width="1.5"/><path d="M3 9h18" stroke="rgba(152,152,184,.5)" stroke-width="1.5"/><path d="M8 2v4M16 2v4" stroke="rgba(152,152,184,.5)" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="14" r="1" fill="rgba(152,152,184,.5)"/></svg>
-            <span style="font-size:9px;color:rgba(152,152,184,.6);font-family:'Instrument Sans',sans-serif;font-weight:500">Soon</span>
-          </div>
-        </div>
-      </div>
-      <div style="font-size:11px;color:var(--mid);margin-top:8px;line-height:1.5">Green navbar = гравець перейшов на реальні гроші. Гравець підсвідомо відчуває зміну режиму.</div>
-    </div>
-
-  </div>
-
-  <!-- Кирилиця -->
-  <div style="background:var(--panel);border:1px solid var(--b2);border-radius:10px;padding:12px 14px;margin-bottom:4px">
-    <div style="font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Кирилиця</div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="play-demo-btn" style="font-size:10px;padding:10px 18px!important;flex:0">Грати Демо</button>
-      <button class="play-real-btn" style="font-size:10px;padding:10px 18px!important;flex:0">На гроші</button>
-    </div>
-  </div>
-
-  <div style="background:rgba(107,94,255,.06);border:1px solid rgba(107,94,255,.15);border-radius:10px;padding:12px 14px;margin-top:12px">
-    <div style="font-size:10px;font-weight:600;color:var(--violet2);margin-bottom:6px">Чому колір navbar міняється — не тільки кнопка</div>
-    <div style="font-size:12px;color:var(--mid);line-height:1.7">Rings іконка Feed tab також міняє колір — gold в демо, green в реал. Гравець бачить зміну всього navbar одразу. Це чіткий сигнал "режим змінився" — без слів, без пояснень.</div>
+  <div class="rl">Gold balance pill (хедер)</div>
+  <div class="cherry-bal" style="display:inline-flex">
+    <div style="width:26px;height:26px;border-radius:50%;background:var(--gold-dim);border:1px solid rgba(240,163,10,.3);display:flex;align-items:center;justify-content:center;font-size:14px">🍒</div>
+    <span class="cherry-bal-n">1,250</span>
   </div>
 </div>
 
-<!-- ═══ ICONS ═══ -->
-<div class="sec" id="tab-icons">
-  <div class="eyebrow">Action Icons</div>
-  <div class="h1">TikTok-style іконки</div>
-  <p class="desc">Три іконки на правій панелі + provider logo. Без кіл — bare SVG з drop-shadow. Клікабельні — натисни Like щоб побачити active state.</p>
+<!-- ═══ COMPONENTS ═══ -->
+<div class="sec" id="tab-components">
+  <div class="eyebrow">Components</div>
+  <div class="h1">UI Components</div>
+  <p class="desc">Ключові блоки інтерфейсу. Всі написи двомовні де потрібно.</p>
 
-  <div class="rl">Default і Active states</div>
-  <div class="icon-showcase" style="margin-bottom:24px">
-
-    <div class="ic-item">
-      <div class="ic-circle" id="like-ic" onclick="toggleLikeIcon()">
-        <svg width="24" height="24" viewBox="0 0 24 24"><path id="like-path" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(228,228,240,.9)"/></svg>
+  <div class="rl">Feed Card + Side Actions</div>
+  <div style="display:flex;gap:10px;margin-bottom:24px">
+    <div class="feed-card" style="flex:1">
+      <div class="feed-card-art"><span>🏛️</span></div>
+      <div class="feed-gradient"></div>
+      <div class="feed-info">
+        <div class="feed-title">Gates of Olympus</div>
+        <div class="feed-meta">Pragmatic Play · 96.5% RTP · 5000x max</div>
+        <button class="btn-demo" style="width:100%;font-size:12px;padding:11px 16px" onclick="toast('Demo! 🍒')">🍒 Play Free · Грай</button>
       </div>
-      <div class="ic-count" id="like-ic-cnt">2.4k</div>
-      <div class="ic-label">Like · tap to toggle</div>
     </div>
-
-    <div class="ic-item">
-      <div class="ic-circle">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(228,228,240,.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="2.5" fill="none"/><circle cx="6" cy="12" r="2.5" fill="none"/><circle cx="18" cy="19" r="2.5" fill="none"/>
-          <line x1="8.4" y1="10.7" x2="15.6" y2="6.3"/><line x1="8.4" y1="13.3" x2="15.6" y2="17.7"/>
-        </svg>
+    <div style="display:flex;flex-direction:column;gap:10px;justify-content:flex-end;padding-bottom:12px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+        <div class="btn-icon" onclick="toast('❤️')">❤️</div>
+        <span style="font-size:10px;font-weight:700;color:var(--off)">4.2K</span>
+        <span style="font-size:9px;color:var(--dim)">Like</span>
       </div>
-      <div class="ic-label">Share</div>
-    </div>
-
-    <div class="ic-item">
-      <div style="width:48px;height:48px;border-radius:12px;background:rgba(107,94,255,.1);border:1.5px solid rgba(107,94,255,.28);display:flex;align-items:center;justify-content:center;cursor:pointer">
-        <svg width="28" height="28" viewBox="0 0 34 34" fill="none">
-          <circle cx="17" cy="12" r="8.5" stroke="#8b7fff" stroke-width="1.3" fill="none"/>
-          <circle cx="11.5" cy="22" r="8.5" stroke="#8b7fff" stroke-width="1.3" fill="none"/>
-          <circle cx="22.5" cy="22" r="8.5" stroke="#8b7fff" stroke-width="1.3" fill="none"/>
-        </svg>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+        <div class="btn-icon" onclick="toast('Real 🎯')">🎯</div>
+        <span style="font-size:9px;color:var(--dim)">Real</span>
       </div>
-      <div class="ic-label">Studio / Provider</div>
-      <div class="ic-label">rounded square · violet</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+        <div class="btn-icon" onclick="toast('Shared!')">🔗</div>
+        <span style="font-size:9px;color:var(--dim)">Share</span>
+      </div>
     </div>
-
   </div>
 
-  <div class="rl">Специфікація іконок</div>
+  <div class="rl">Tab Bar (bottom nav)</div>
+  <div class="tabbar card" style="border-radius:14px;margin-bottom:20px">
+    <div class="tbar-item">
+      <div class="tbar-dots"><div class="tbar-dot"></div><div class="tbar-dot"></div><div class="tbar-dot"></div><div class="tbar-dot"></div></div>
+      <span class="tbar-label">Feed</span>
+    </div>
+    <div style="flex:2;display:flex;justify-content:center">
+      <button class="btn-demo" style="font-size:12px;padding:11px 24px" onclick="toast('Play! 🍒')">🍒 Play Free</button>
+    </div>
+    <div class="tbar-item">
+      <span class="tbar-icon">📅</span>
+      <span class="tbar-label-off">Soon</span>
+    </div>
+  </div>
+
+  <div class="rl">Real Money Popup — Green</div>
+  <div class="popup" style="border-color:rgba(0,209,102,.18);margin-bottom:16px">
+    <div style="font-size:40px;margin-bottom:10px">🤑</div>
+    <div style="font-family:var(--fd);font-size:17px;font-weight:700;color:#fff;margin-bottom:4px">Ready to win real?</div>
+    <div style="font-size:12px;color:var(--mid);margin-bottom:4px">Готовий грати на реальні гроші?</div>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:18px">You played 3 rounds of Gates of Olympus</div>
+    <button class="btn-real" style="width:100%;margin-bottom:8px" onclick="toast('Casino! 💚')">💚 Play at 1xBet · Грати на 1xBet</button>
+    <button class="btn-ghost" style="width:100%;font-size:12px" onclick="toast('Continue')">Continue demo · Продовжити демо</button>
+  </div>
+
+  <div class="rl">Cherry Reward Popup — маскот тут</div>
+  <div class="popup" style="border-color:rgba(192,19,43,.2);margin-bottom:16px">
+    <div style="font-size:48px;margin-bottom:8px">😎🍒</div>
+    <div style="font-family:var(--fd);font-size:15px;font-weight:700;color:#fff;margin-bottom:3px">You earned Cherries!</div>
+    <div style="font-size:12px;color:var(--mid);margin-bottom:14px">Ти заробив вишні!</div>
+    <div class="cherry-bal" style="display:inline-flex;margin-bottom:18px">
+      <div style="width:26px;height:26px;border-radius:50%;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:14px">🍒</div>
+      <span class="cherry-bal-n">+50</span>
+    </div><br>
+    <button class="btn-demo" style="width:100%;margin-top:8px" onclick="toast('🍒 Nice!')">Awesome · Круто!</button>
+  </div>
+
+  <div class="rl">Game Info Stats</div>
   <div class="card">
-    <div class="row"><div style="font-size:11px;font-weight:500;color:var(--off);min-width:80px">Like / Share</div><div style="font-size:12px;color:var(--mid)">Bare SVG без кола. 26×26px SVG. Drop-shadow filter. border-radius: 50% container 30px.</div></div>
-    <div class="row"><div style="font-size:11px;font-weight:500;color:var(--off);min-width:80px">Like active</div><div style="font-size:12px;color:var(--mid)">Fill #ff3c64. Container bg rgba(255,60,100,.12) border rgba(255,60,100,.32).</div></div>
-    <div class="row"><div style="font-size:11px;font-weight:500;color:var(--off);min-width:80px">Studio icon</div><div style="font-size:12px;color:var(--mid)">Rounded square border-radius:12px. 30×30px. Violet rings 18×18px. bg rgba(107,94,255,.1).</div></div>
-    <div class="row"><div style="font-size:11px;font-weight:500;color:var(--off);min-width:80px">Gap між іконками</div><div style="font-size:12px;color:var(--mid)">16–18px vertical gap. Right edge: 10–12px від краю екрану.</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+      <div>
+        <div style="font-family:var(--fd);font-size:15px;font-weight:700;color:#fff">Gates of Olympus</div>
+        <div style="font-size:10px;color:var(--dim);margin-top:2px">Pragmatic Play</div>
+      </div>
+      <span class="badge-alert" style="font-size:9px">HOT 🔥</span>
+    </div>
+    <div class="g3" style="margin-bottom:0">
+      <div style="text-align:center;padding:10px;background:var(--raised);border-radius:10px;border:1px solid var(--b1)">
+        <div style="font-family:var(--fm);font-size:15px;font-weight:500;color:#fff">5000x</div>
+        <div style="font-size:9px;color:var(--dim);margin-top:2px">Max Win</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--raised);border-radius:10px;border:1px solid var(--b1)">
+        <div style="font-family:var(--fm);font-size:15px;font-weight:500;color:#fff">96.5%</div>
+        <div style="font-size:9px;color:var(--dim);margin-top:2px">RTP</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--raised);border-radius:10px;border:1px solid var(--b1)">
+        <div style="font-family:var(--fm);font-size:15px;font-weight:500;color:#fff">High</div>
+        <div style="font-size:9px;color:var(--dim);margin-top:2px">Volatility</div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ═══ SPACING ═══ -->
-<div class="sec" id="tab-spacing">
-  <div class="eyebrow">Spacing & Radius</div>
-  <div class="h1">Сітка і відступи</div>
-  <p class="desc">4px base grid. Mobile-first. Мінімальний tap target — 44px (Apple HIG). Feed card — безрамковий full-screen.</p>
+<!-- ═══ EN/UA ═══ -->
+<div class="sec" id="tab-i18n">
+  <div class="eyebrow">Локалізація</div>
+  <div class="h1">EN / UA</div>
+  <p class="desc">Instrument Sans добре читається обома мовами. Два підходи: стек (EN зверху, UA знизу менший) або slash (EN · UA в одному рядку). 18+ завжди обома мовами.</p>
 
-  <div class="rl">Spacing (mobile context)</div>
-  <div class="card" style="margin-bottom:20px">
-    <div class="sp-row"><div style="font-family:var(--fm);font-size:10px;color:var(--mid);min-width:42px">4px</div><div class="sp-bar" style="width:4px"></div><div style="font-size:11px;color:var(--dim)">icon gap, live badge padding</div></div>
-    <div class="sp-row"><div style="font-family:var(--fm);font-size:10px;color:var(--mid);min-width:42px">7–8px</div><div class="sp-bar" style="width:8px"></div><div style="font-size:11px;color:var(--dim)">button icon gap (rings у кнопці)</div></div>
-    <div class="sp-row"><div style="font-family:var(--fm);font-size:10px;color:var(--mid);min-width:42px">10–12px</div><div class="sp-bar" style="width:12px"></div><div style="font-size:11px;color:var(--dim)">від правого краю до action panel</div></div>
-    <div class="sp-row"><div style="font-family:var(--fm);font-size:10px;color:var(--mid);min-width:42px">12–14px</div><div class="sp-bar" style="width:14px"></div><div style="font-size:11px;color:var(--dim)">feed card bottom padding</div></div>
-    <div class="sp-row"><div style="font-family:var(--fm);font-size:10px;color:var(--mid);min-width:42px">16–18px</div><div class="sp-bar" style="width:18px"></div><div style="font-size:11px;color:var(--dim)">вертикальний gap між action іконками</div></div>
-    <div class="sp-row"><div style="font-family:var(--fm);font-size:10px;color:var(--mid);min-width:42px">44px</div><div class="sp-bar" style="width:44px"></div><div style="font-size:11px;color:var(--dim)">мінімальний tap target (Apple HIG)</div></div>
+  <div class="rl">Підхід A — Stack (для popup та заголовків)</div>
+  <div class="card" style="margin-bottom:10px">
+    <div style="font-family:var(--fd);font-size:18px;font-weight:700;color:#fff">Ready to win real?</div>
+    <div style="font-family:var(--fb);font-size:13px;color:var(--mid);margin-top:3px">Готовий грати на реальні гроші?</div>
   </div>
 
-  <div class="rl">Border radius</div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-    <div style="text-align:center"><div style="width:44px;height:44px;background:var(--raised);border:1px solid var(--b2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;color:var(--dim)">6</div><div style="font-size:9px;color:var(--dim);margin-top:5px">feed tag</div></div>
-    <div style="text-align:center"><div style="width:44px;height:44px;background:var(--raised);border:1px solid var(--b2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;color:var(--dim)">9</div><div style="font-size:9px;color:var(--dim);margin-top:5px">play btn sm</div></div>
-    <div style="text-align:center"><div style="width:44px;height:44px;background:var(--raised);border:1px solid var(--b2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;color:var(--dim)">12</div><div style="font-size:9px;color:var(--dim);margin-top:5px">provider icon</div></div>
-    <div style="text-align:center"><div style="width:44px;height:44px;background:var(--raised);border:1px solid var(--b2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;color:var(--dim)">50%</div><div style="font-size:9px;color:var(--dim);margin-top:5px">like/share</div></div>
-    <div style="text-align:center"><div style="width:44px;height:44px;background:var(--raised);border:1px solid var(--b2);border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;color:var(--dim)">∞</div><div style="font-size:9px;color:var(--dim);margin-top:5px">pill CTA</div></div>
+  <div class="rl">Підхід B — Slash (для кнопок)</div>
+  <div style="margin-bottom:16px">
+    <button class="btn-demo" onclick="toast('!')">🍒 Play Free · Грай</button>
+  </div>
+  <div style="margin-bottom:16px">
+    <button class="btn-real" onclick="toast('!')">💚 Play Real · На реальні</button>
+  </div>
+
+  <div class="rl">Ключові рядки</div>
+  <div class="card">
+    <div class="i18n-row"><span class="i18n-en">Play Demo</span><span class="i18n-ua">Грай демо</span></div>
+    <div class="i18n-row"><span class="i18n-en">Play Free</span><span class="i18n-ua">Грай безкоштовно</span></div>
+    <div class="i18n-row"><span class="i18n-en">Play for Real Money</span><span class="i18n-ua">На реальні гроші</span></div>
+    <div class="i18n-row"><span class="i18n-en">Continue demo</span><span class="i18n-ua">Продовжити демо</span></div>
+    <div class="i18n-row"><span class="i18n-en">You earned Cherries!</span><span class="i18n-ua">Ти заробив вишні!</span></div>
+    <div class="i18n-row"><span class="i18n-en">Back</span><span class="i18n-ua">Назад</span></div>
+    <div class="i18n-row" style="border-bottom:none"><span style="font-size:12px;color:var(--alert);font-weight:700">18+ · Play responsibly</span><span style="font-size:12px;color:var(--alert);font-weight:700">18+ · Грай відповідально</span></div>
+  </div>
+</div>
+
+<!-- ═══ LIGHT MODE ═══ -->
+<div class="sec" id="tab-light">
+  <div class="eyebrow">Light Mode</div>
+  <div class="h1">Для лендінгу і презентацій</div>
+  <p class="desc">Темна версія — для Telegram Mini App. Світла версія — для сайту, лендінгу, pitch deck, партнерських матеріалів. Ті самі акценти, але на білому фоні.</p>
+
+  <div class="rl">Light Backgrounds</div>
+  <div class="g3">
+    <div class="sw"><div class="sw-color" style="background:#ffffff;border-bottom:1px solid #e8e8ee"></div><div class="sw-info"><div class="sw-name">White</div><div class="sw-hex">#ffffff</div><div class="sw-role">Page background</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#f7f5fa"></div><div class="sw-info"><div class="sw-name">Off White</div><div class="sw-hex">#f7f5fa</div><div class="sw-role">Cards, sections</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#eeeaf4"></div><div class="sw-info"><div class="sw-name">Surface</div><div class="sw-hex">#eeeaf4</div><div class="sw-role">Elevated panels</div></div></div>
+  </div>
+
+  <div class="rl">Light Text</div>
+  <div class="g3">
+    <div class="sw"><div class="sw-color" style="background:#0d0a14"></div><div class="sw-info"><div class="sw-name">Almost Black</div><div class="sw-hex">#0d0a14</div><div class="sw-role">Primary text</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#4a4258"></div><div class="sw-info"><div class="sw-name">Body</div><div class="sw-hex">#4a4258</div><div class="sw-role">Secondary text</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#9a8fa8"></div><div class="sw-info"><div class="sw-name">Muted</div><div class="sw-hex">#9a8fa8</div><div class="sw-role">Hints, labels</div></div></div>
+  </div>
+
+  <div class="rl">Акценти — ті самі, не змінюються</div>
+  <div class="g3">
+    <div class="sw"><div class="sw-color" style="background:#c0132b"></div><div class="sw-info"><div class="sw-name">Cherry ★</div><div class="sw-hex">#c0132b</div><div class="sw-role">Brand, Demo CTA</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#00d166"></div><div class="sw-info"><div class="sw-name">Green ★</div><div class="sw-hex">#00d166</div><div class="sw-role">Real Money CTA</div></div></div>
+    <div class="sw"><div class="sw-color" style="background:#f0a30a"></div><div class="sw-info"><div class="sw-name">Alert</div><div class="sw-hex">#f0a30a</div><div class="sw-role">18+ warnings</div></div></div>
+  </div>
+
+  <div class="rl">Wordmark на світлому фоні</div>
+  <div style="background:#ffffff;border:1px solid #e8e8ee;border-radius:14px;padding:32px;display:flex;align-items:center;justify-content:center;margin-bottom:8px">
+    <div style="display:inline-flex;align-items:flex-start">
+      <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:32px;color:#0d0a14;letter-spacing:-.01em;line-height:1">CHERRY</span>
+      <span style="font-family:'Instrument Sans',sans-serif;font-style:italic;font-weight:600;font-size:16px;color:#c0132b;margin-left:3px;position:relative;top:-0.15em;line-height:1">feed</span>
+    </div>
+  </div>
+  <div style="background:#f7f5fa;border:1px solid #e8e8ee;border-radius:14px;padding:24px;display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+    <div style="display:inline-flex;align-items:flex-start">
+      <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:22px;color:#0d0a14;letter-spacing:-.01em;line-height:1">CHERRY</span>
+      <span style="font-family:'Instrument Sans',sans-serif;font-style:italic;font-weight:600;font-size:11px;color:#c0132b;margin-left:3px;position:relative;top:-0.15em;line-height:1">feed</span>
+    </div>
+  </div>
+  <div style="font-family:monospace;font-size:9px;color:#9a8fa8;margin-bottom:24px">Wordmark на білому: CHERRY #0d0a14 · "feed" #c0132b (cherry, не cherry3)</div>
+
+  <div class="rl">Кнопки на світлому фоні</div>
+  <div style="background:#ffffff;border:1px solid #e8e8ee;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+    <button style="display:inline-flex;align-items:center;gap:9px;font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:700;padding:14px 26px;border-radius:999px;cursor:pointer;border:none;background:#c0132b;color:#fff;transition:all .2s" onclick="toast('Demo!')">
+      <svg width="18" height="20" viewBox="0 0 169.31 182.92" fill="none"><path d="M53.23,3c2.84,0,5.7.33,8.48.91.89.19,1.78.43,2.67.62-1.12,9.32-6.12,18.28-14.24,23.22-4.88,2.97-10.51,4.28-16.22,4.28-.27,0-.55,0-.82,0,3.54,3.24,6.48,7.1,8.83,11.29l-5.97,5.53c-1.96-2.17-4.1-4.2-6.43-5.97-4.22-3.21-10.62-6.69-16.2-6.69-.37,0-.74.02-1.1.05-1.69.15-2.62,1.17-4.1,1.73-.75.28-1.45.44-2.08.44-1.29,0-2.29-.68-2.75-2.41-.12-.43-.26-1.16-.29-1.59v-1.29c.17-2.63,1.4-6.75,3.18-8.74.93-1.04,1.64-1.23,3.02-1.3.35-.02.71-.03,1.07-.03,3.69,0,8.13.88,11.45,2.08,1.41.51,2.76,1.23,4.15,1.73,1.16-7.98,5.32-15.54,12.24-19.84,4.58-2.85,9.82-4,15.12-4M53.23,0c-6.33,0-11.95,1.5-16.7,4.45-6.3,3.92-10.87,10.43-12.87,18.2-.3-.12-.6-.24-.92-.36-3.85-1.39-8.63-2.26-12.47-2.26-.42,0-.83,0-1.22.03-1.97.1-3.51.52-5.1,2.29C1.66,24.91.21,29.7,0,32.91v1.61c.06.67.25,1.59.4,2.15.78,2.9,2.89,4.63,5.65,4.63.98,0,2-.21,3.14-.64.77-.29,1.41-.66,1.92-.95.66-.38,1-.56,1.38-.6.27-.02.55-.04.84-.04,4.72,0,10.52,3.14,14.38,6.08,2.04,1.55,4.06,3.43,6.02,5.6l2.04,2.25,2.23-2.06,5.97-5.53,1.74-1.61-1.16-2.06c-1.47-2.61-3.11-5.03-4.91-7.23,4.39-.67,8.49-2.12,12.05-4.29,8.51-5.17,14.36-14.68,15.66-25.42l.33-2.71-2.67-.58c-.39-.08-.77-.18-1.15-.27-.51-.13-1.02-.25-1.54-.36C59.22.33,56.16,0,53.23,0Z" fill="rgba(255,255,255,.9)"/><circle cx="91.05" cy="104.66" r="75.26" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.9)" stroke-width="3"/><path d="M65.96,132.85v-56.38c0-4.45,4.76-7.28,8.67-5.16l51.95,28.19c4.09,2.22,4.09,8.09,0,10.31l-51.95,28.19c-3.91,2.12-8.67-.71-8.67-5.16Z" fill="white"/></svg>
+      Play Free · Грай безкоштовно
+    </button>
+    <button style="display:inline-flex;align-items:center;gap:9px;font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:700;padding:14px 26px;border-radius:999px;cursor:pointer;border:none;background:#00d166;color:#021a0b;transition:all .2s" onclick="toast('Real! 💚')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#021a0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+      Play Real · На реальні гроші
+    </button>
+    <button style="display:inline-flex;align-items:center;gap:9px;font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:700;padding:13px 26px;border-radius:999px;cursor:pointer;background:transparent;color:#c0132b;border:1.5px solid rgba(192,19,43,.4);transition:all .2s" onclick="toast('Outline!')">
+      <svg width="18" height="20" viewBox="0 0 169.31 182.92" fill="none"><path d="M53.23,3c2.84,0,5.7.33,8.48.91.89.19,1.78.43,2.67.62-1.12,9.32-6.12,18.28-14.24,23.22-4.88,2.97-10.51,4.28-16.22,4.28-.27,0-.55,0-.82,0,3.54,3.24,6.48,7.1,8.83,11.29l-5.97,5.53c-1.96-2.17-4.1-4.2-6.43-5.97-4.22-3.21-10.62-6.69-16.2-6.69-.37,0-.74.02-1.1.05-1.69.15-2.62,1.17-4.1,1.73-.75.28-1.45.44-2.08.44-1.29,0-2.29-.68-2.75-2.41-.12-.43-.26-1.16-.29-1.59v-1.29c.17-2.63,1.4-6.75,3.18-8.74.93-1.04,1.64-1.23,3.02-1.3.35-.02.71-.03,1.07-.03,3.69,0,8.13.88,11.45,2.08,1.41.51,2.76,1.23,4.15,1.73,1.16-7.98,5.32-15.54,12.24-19.84,4.58-2.85,9.82-4,15.12-4M53.23,0c-6.33,0-11.95,1.5-16.7,4.45-6.3,3.92-10.87,10.43-12.87,18.2-.3-.12-.6-.24-.92-.36-3.85-1.39-8.63-2.26-12.47-2.26-.42,0-.83,0-1.22.03-1.97.1-3.51.52-5.1,2.29C1.66,24.91.21,29.7,0,32.91v1.61c.06.67.25,1.59.4,2.15.78,2.9,2.89,4.63,5.65,4.63.98,0,2-.21,3.14-.64.77-.29,1.41-.66,1.92-.95.66-.38,1-.56,1.38-.6.27-.02.55-.04.84-.04,4.72,0,10.52,3.14,14.38,6.08,2.04,1.55,4.06,3.43,6.02,5.6l2.04,2.25,2.23-2.06,5.97-5.53,1.74-1.61-1.16-2.06c-1.47-2.61-3.11-5.03-4.91-7.23,4.39-.67,8.49-2.12,12.05-4.29,8.51-5.17,14.36-14.68,15.66-25.42l.33-2.71-2.67-.58c-.39-.08-.77-.18-1.15-.27-.51-.13-1.02-.25-1.54-.36C59.22.33,56.16,0,53.23,0Z" fill="#c0132b"/><circle cx="91.05" cy="104.66" r="75.26" fill="rgba(192,19,43,.06)" stroke="#c0132b" stroke-width="3"/><path d="M65.96,132.85v-56.38c0-4.45,4.76-7.28,8.67-5.16l51.95,28.19c4.09,2.22,4.09,8.09,0,10.31l-51.95,28.19c-3.91,2.12-8.67-.71-8.67-5.16Z" fill="#c0132b"/></svg>
+      Play Demo · Outline variant
+    </button>
+  </div>
+
+  <div class="rl">Лендінг Hero секція — приклад</div>
+  <div style="background:#ffffff;border:1px solid #e8e8ee;border-radius:14px;overflow:hidden;margin-bottom:16px">
+    <div style="background:#c0132b;padding:4px 16px;text-align:center">
+      <span style="font-family:'Instrument Sans',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,.8)">⚠ 18+ · Грай відповідально · Play responsibly</span>
+    </div>
+    <div style="padding:32px 24px;text-align:center">
+      <div style="display:inline-flex;align-items:flex-start;margin-bottom:16px">
+        <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:28px;color:#0d0a14;letter-spacing:-.01em;line-height:1">CHERRY</span>
+        <span style="font-family:'Instrument Sans',sans-serif;font-style:italic;font-weight:600;font-size:14px;color:#c0132b;margin-left:3px;position:relative;top:-0.15em;line-height:1">feed</span>
+      </div>
+      <p style="font-family:'Instrument Sans',sans-serif;font-size:15px;color:#4a4258;margin-bottom:8px;line-height:1.5">Discover casino games. Play free demo. Win real.</p>
+      <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#9a8fa8;margin-bottom:24px">Відкрий ігри казино. Грай демо. Вигравай реально.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button style="display:inline-flex;align-items:center;gap:8px;font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:700;padding:12px 22px;border-radius:999px;border:none;background:#c0132b;color:#fff;cursor:pointer" onclick="toast('Demo!')">
+          <svg width="16" height="18" viewBox="0 0 169.31 182.92" fill="none"><path d="M53.23,3c2.84,0,5.7.33,8.48.91.89.19,1.78.43,2.67.62-1.12,9.32-6.12,18.28-14.24,23.22-4.88,2.97-10.51,4.28-16.22,4.28-.27,0-.55,0-.82,0,3.54,3.24,6.48,7.1,8.83,11.29l-5.97,5.53c-1.96-2.17-4.1-4.2-6.43-5.97-4.22-3.21-10.62-6.69-16.2-6.69-.37,0-.74.02-1.1.05-1.69.15-2.62,1.17-4.1,1.73-.75.28-1.45.44-2.08.44-1.29,0-2.29-.68-2.75-2.41-.12-.43-.26-1.16-.29-1.59v-1.29c.17-2.63,1.4-6.75,3.18-8.74.93-1.04,1.64-1.23,3.02-1.3.35-.02.71-.03,1.07-.03,3.69,0,8.13.88,11.45,2.08,1.41.51,2.76,1.23,4.15,1.73,1.16-7.98,5.32-15.54,12.24-19.84,4.58-2.85,9.82-4,15.12-4M53.23,0c-6.33,0-11.95,1.5-16.7,4.45-6.3,3.92-10.87,10.43-12.87,18.2-.3-.12-.6-.24-.92-.36-3.85-1.39-8.63-2.26-12.47-2.26-.42,0-.83,0-1.22.03-1.97.1-3.51.52-5.1,2.29C1.66,24.91.21,29.7,0,32.91v1.61c.06.67.25,1.59.4,2.15.78,2.9,2.89,4.63,5.65,4.63.98,0,2-.21,3.14-.64.77-.29,1.41-.66,1.92-.95.66-.38,1-.56,1.38-.6.27-.02.55-.04.84-.04,4.72,0,10.52,3.14,14.38,6.08,2.04,1.55,4.06,3.43,6.02,5.6l2.04,2.25,2.23-2.06,5.97-5.53,1.74-1.61-1.16-2.06c-1.47-2.61-3.11-5.03-4.91-7.23,4.39-.67,8.49-2.12,12.05-4.29,8.51-5.17,14.36-14.68,15.66-25.42l.33-2.71-2.67-.58c-.39-.08-.77-.18-1.15-.27-.51-.13-1.02-.25-1.54-.36C59.22.33,56.16,0,53.23,0Z" fill="rgba(255,255,255,.9)"/><circle cx="91.05" cy="104.66" r="75.26" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.9)" stroke-width="3"/><path d="M65.96,132.85v-56.38c0-4.45,4.76-7.28,8.67-5.16l51.95,28.19c4.09,2.22,4.09,8.09,0,10.31l-51.95,28.19c-3.91,2.12-8.67-.71-8.67-5.16Z" fill="white"/></svg>
+          Play Free
+        </button>
+        <button style="font-family:'Instrument Sans',sans-serif;font-size:13px;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid #e0dae8;background:transparent;color:#4a4258;cursor:pointer" onclick="toast('Learn more')">Learn more →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rl">Pitch Deck / Презентація — колірні блоки</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+    <div style="background:#c0132b;border-radius:12px;padding:20px">
+      <div style="font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:4px;letter-spacing:.08em">PLAYERS</div>
+      <div style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:800;color:#fff">Free</div>
+      <div style="font-family:'Instrument Sans',sans-serif;font-size:11px;color:rgba(255,255,255,.7);margin-top:4px">Demo-first, no deposit</div>
+    </div>
+    <div style="background:#0d0a14;border-radius:12px;padding:20px">
+      <div style="font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);margin-bottom:4px;letter-spacing:.08em">CASINOS</div>
+      <div style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:800;color:#00d166">CPA</div>
+      <div style="font-family:'Instrument Sans',sans-serif;font-size:11px;color:rgba(255,255,255,.5);margin-top:4px">Pay per depositor</div>
+    </div>
+  </div>
+
+  <div class="rl">Правила для світлого режиму</div>
+  <div style="background:#f7f5fa;border:1px solid #e0dae8;border-radius:14px;padding:16px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e0dae8"><span style="color:#00a050;font-size:13px;font-weight:700">✓</span><span style="font-size:11px;color:#4a4258">CHERRY → <strong style="color:#0d0a14">#0d0a14</strong> (майже чорний, не білий)</span></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e0dae8"><span style="color:#00a050;font-size:13px;font-weight:700">✓</span><span style="font-size:11px;color:#4a4258">"feed" → <strong style="color:#0d0a14">#c0132b</strong> (темніший cherry, не cherry3)</span></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e0dae8"><span style="color:#00a050;font-size:13px;font-weight:700">✓</span><span style="font-size:11px;color:#4a4258">Кнопки — ті самі кольори (#c0132b і #00d166)</span></div>
+      <div style="display:flex;align-items:center;gap:8px;padding:6px 0"><span style="color:#c0132b;font-size:13px;font-weight:700">✗</span><span style="font-size:11px;color:#4a4258">Не використовуй темний фон (#06060f) для лендінгу — тільки для app</span></div>
+    </div>
   </div>
 </div>
 
@@ -764,110 +701,58 @@ body{background:var(--bg);color:var(--off);font-family:var(--fb);font-size:14px;
 <div class="sec" id="tab-rules">
   <div class="eyebrow">Brand Rules</div>
   <div class="h1">Do & Don't</div>
-  <p class="desc">Правила для розробки Telegram Mini App, маркетингових матеріалів і майбутнього нативного додатку.</p>
+  <p class="desc">Правила зафіксовані з референсу та аналізу екранів. Обов'язкові для всіх 9 екранів.</p>
 
-  <div class="rl">Логотип</div>
-  <div class="dd" style="margin-bottom:20px">
-    <div class="do-box">
-      <div class="do-label">✓ DO</div>
-      <div class="rule">Gold rings на темному — основний варіант app</div>
-      <div class="rule">Darker gold #c47d00 на світлому фоні</div>
-      <div class="rule">Black rings на білому для друку</div>
-      <div class="rule">Rings завжди stroke-only</div>
-    </div>
-    <div class="dont-box">
-      <div class="dont-label">✗ DON'T</div>
-      <div class="rule">Violet rings — це PLURALS TECH, не app</div>
-      <div class="rule">Gold #f0a30a на білому — занадто слабкий контраст</div>
-      <div class="rule">Заливати rings кольором</div>
-      <div class="rule">Логотип зверху на feed screen</div>
-    </div>
+  <div class="rl">Незмінні правила</div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="font-size:12px;color:var(--green2);font-weight:700;margin-bottom:4px">✓ CHERRY caps + feed italic — завжди</div>
+    <div style="font-size:11px;color:var(--dim)">Wordmark незмінний. CHERRY Nunito 900 + "feed" Instrument italic.</div>
   </div>
-
-  <div class="rl">Кольори і кнопки</div>
-  <div class="dd" style="margin-bottom:20px">
-    <div class="do-box">
-      <div class="do-label">✓ DO</div>
-      <div class="rule">Gold = тільки Play Demo кнопка</div>
-      <div class="rule">Green = тільки Play Real кнопка (після демо)</div>
-      <div class="rule">Violet = brand UI (rings, tags, Studio icon)</div>
-      <div class="rule">Обидві кнопки — outline pill style</div>
-    </div>
-    <div class="dont-box">
-      <div class="dont-label">✗ DON'T</div>
-      <div class="rule">Demo і Real поруч на feed — параліч вибору</div>
-      <div class="rule">Filled solid gold кнопка</div>
-      <div class="rule">Violet кнопки в app UI</div>
-      <div class="rule">Логотип зверху на feed screen</div>
-    </div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="font-size:12px;color:var(--green2);font-weight:700;margin-bottom:4px">✓ Green = тільки Real Money CTA</div>
+    <div style="font-size:11px;color:var(--dim)">Зелений — сигнал конверсії. Не використовуй для інших кнопок чи декору.</div>
   </div>
-
-  <div class="rl">Feed UI</div>
-  <div class="dd">
-    <div class="do-box">
-      <div class="do-label">✓ DO</div>
-      <div class="rule">Іконки без кіл — bare SVG (TikTok style)</div>
-      <div class="rule">Studio icon — rounded square з violet rings</div>
-      <div class="rule">Like active state — рожевий #ff3c64</div>
-      <div class="rule">Play Demo full-width внизу — thumb zone</div>
-    </div>
-    <div class="dont-box">
-      <div class="dont-label">✗ DON'T</div>
-      <div class="rule">Круглі кола навколо Like/Share іконок</div>
-      <div class="rule">Info іконка — вже прибрана</div>
-      <div class="rule">Play Real на feed — тільки після демо</div>
-      <div class="rule">Будь-який текст або логотип в topbar feed</div>
-    </div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="font-size:12px;color:var(--green2);font-weight:700;margin-bottom:4px">✓ Cherry Red = демо кнопки та бренд</div>
+    <div style="font-size:11px;color:var(--dim)">Play Free / Play Demo — завжди cherry red pill.</div>
+  </div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="font-size:12px;color:var(--green2);font-weight:700;margin-bottom:4px">✓ Gold = баланс 🍒 та нагороди тільки</div>
+    <div style="font-size:11px;color:var(--dim)">Хедер, cherry count, reward screen. Не для кнопок конверсії.</div>
+  </div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="font-size:12px;color:var(--green2);font-weight:700;margin-bottom:4px">✓ Instrument Sans 700 на всіх CTA кнопках</div>
+    <div style="font-size:11px;color:var(--dim)">Nunito тільки для заголовків і wordmark. Кнопки — Instrument Sans 700, читабельно EN і UA.</div>
+  </div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="font-size:12px;color:var(--green2);font-weight:700;margin-bottom:4px">✓ Брендована іконка вишні в Demo кнопках</div>
+    <div style="font-size:11px;color:var(--dim)">SVG іконка (вишня + коло + play) — фіксований елемент Demo CTA. Не замінювати на emoji чи інші іконки.</div>
+  </div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="font-size:12px;color:var(--cherry3);font-weight:700;margin-bottom:4px">✗ Маскот НЕ в feed</div>
+    <div style="font-size:11px;color:var(--dim)">Маскот тільки в popup та промо матеріалах. У feed — контент ігор першочерговий.</div>
+  </div>
+  <div class="card" style="margin-bottom:8px">
+    <div style="font-size:12px;color:var(--cherry3);font-weight:700;margin-bottom:4px">✗ Violet (#6b5eff) — тільки Plurals Tech</div>
+    <div style="font-size:11px;color:var(--dim)">Cherry Feed не використовує violet. Це корпоративний B2B колір.</div>
+  </div>
+  <div class="card">
+    <div style="font-size:12px;color:var(--green2);font-weight:700;margin-bottom:4px">✓ 18+ badge на кожному ключовому екрані</div>
+    <div style="font-size:11px;color:var(--dim)">EN + UA завжди поруч. Alert gold колір. Regulatory requirement.</div>
   </div>
 </div>
 
-<div class="toast" id="t"></div>
-
 <script>
-function show(id,btn){
+function show(id,el){
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
   document.getElementById('tab-'+id).classList.add('on');
-  btn.classList.add('on');
+  el.classList.add('on');
 }
-function copyHex(h){navigator.clipboard.writeText(h).then(()=>toast(h+' copied'))}
-function toast(m){const t=document.getElementById('t');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
-
-function toggleLike(id){
-  const h=document.getElementById('heart-'+id);
-  const c=document.getElementById('cnt-'+id);
-  const b=document.getElementById('like-'+id);
-  const liked=h.getAttribute('fill')==='#ff3c64';
-  h.setAttribute('fill',liked?'rgba(228,228,240,.9)':'#ff3c64');
-  c.style.color=liked?'':'#ff3c64';
-  b.querySelector('.act-count').style.color=liked?'':'#ff3c64';
-}
-
-function toggleLikeIcon(){
-  const p=document.getElementById('like-path');
-  const ic=document.getElementById('like-ic');
-  const cnt=document.getElementById('like-ic-cnt');
-  const liked=p.getAttribute('fill')==='#ff3c64';
-  p.setAttribute('fill',liked?'rgba(228,228,240,.9)':'#ff3c64');
-  ic.style.background=liked?'':'rgba(255,60,100,.12)';
-  ic.style.borderColor=liked?'':'rgba(255,60,100,.32)';
-  cnt.style.color=liked?'':'#ff3c64';
-}
-
-function toggleReal(id){
-  const circle=document.getElementById('real-circle-'+id);
-  const path=document.getElementById('real-path-'+id);
-  const label=document.getElementById('real-label-'+id);
-  const isActive=label.classList.contains('real');
-  if(isActive){
-    circle.setAttribute('stroke','rgba(228,228,240,.85)');
-    path.setAttribute('fill','rgba(228,228,240,.85)');
-    label.classList.remove('real');
-  } else {
-    circle.setAttribute('stroke','#00e676');
-    path.setAttribute('fill','#00e676');
-    label.classList.add('real');
-  }
+function toast(msg){
+  const t=document.getElementById('toast-el');
+  t.textContent=msg;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),1800);
 }
 </script>
 </body>
